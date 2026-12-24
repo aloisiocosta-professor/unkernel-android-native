@@ -75,3 +75,10 @@ obrigatórios, automações e execução real dos pipelines. Não registrar uma 
 como aplicada até confirmar sua persistência no GitHub. Autenticação adicional
 do GitHub pode impedir salvar configurações administrativas; registrar o bloqueio
 sem enfraquecer a proteção.
+
+Estado confirmado pela API após a confirmação administrativa: main está
+protegida, porém a lista de checks obrigatórios ainda está vazia. É necessário
+adicionar CI Gate, Dependency audit, CodeQL analysis e Dependency review depois
+de registradas as execuções. A proteção de develop e o ambiente de release
+ainda precisam ser configurados e verificados. A confirmação administrativa
+não substitui essa verificação de cada opção.
