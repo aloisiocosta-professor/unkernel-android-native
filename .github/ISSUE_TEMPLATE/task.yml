@@ -1,0 +1,26 @@
+name: Tarefa ou melhoria
+description: Implementação, teste, infraestrutura ou pesquisa de viabilidade
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Problema e objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Indique evidências verificáveis e dependências.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Etapa
+      options:
+        - V1 — Android nativo com WebAssembly
+        - V2 — investigação sem WebAssembly
+        - DevSecOps e distribuição
+    validations:
+      required: true

@@ -1,0 +1,26 @@
+name: Security
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: '17 8 * * 1'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install audited version of cargo-audit
+        run: cargo install cargo-audit --version 0.21.2 --locked
+      - run: cargo audit --file native/Cargo.lock --deny warnings
+      - name: Reject unpinned Actions and unsafe triggers
+        run: python3 scripts/check-config.py

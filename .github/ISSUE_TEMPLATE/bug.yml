@@ -1,0 +1,17 @@
+name: Erro
+description: Falha reproduzível no aplicativo ou no pipeline
+labels: [bug]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos, resultado esperado e resultado observado
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente e evidências
+      description: Versão, aparelho, Android, logs sem dados sensíveis e URL da execução.
+    validations:
+      required: true
