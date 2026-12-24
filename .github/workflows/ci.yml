@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, develop, 'feature/**', 'fix/**', 'chore/**', 'release/**']
+    branches: [main, develop]
   pull_request:
     branches: [main, develop]
   merge_group:
@@ -66,6 +66,7 @@ jobs:
           "$(go env GOPATH)/bin/actionlint" -shellcheck=""
           bash -n scripts/*.sh
           python3 scripts/check-config.py
+          python3 -m unittest discover -s scripts -p 'test_*.py'
   gate:
     name: CI Gate
     if: always()

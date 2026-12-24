@@ -32,8 +32,10 @@ consultar o histórico de Actions e registrar eventuais bloqueios.
 ## Releases
 
 Disparar `Release APK` manualmente na branch main, informando a versão SemVer
-sem `v`. O workflow confere a versão no Cargo e no Android, a branch protegida
-e o commit de origem. Recusa substituir release existente.
+sem `v`. O workflow confere a versão no Cargo e no Android, a branch protegida,
+os quatro checks obrigatórios aplicados a todos e o commit de origem. Repete a
+verificação antes de publicar e recusa substituir release existente. Uma main
+marcada como protegida, mas sem os checks exigidos, não habilita a publicação.
 
 O nome do APK é `unkernel-native-VERSAO-arm64-v8a.apk`. A release inclui
 `SHA256SUMS`, metadados de build e atestado de origem. Enquanto o aplicativo for
