@@ -22,6 +22,7 @@ autor não consegue aprovar seu PR. Nesse caso, manter o PR aberto para revisão
 | CodeQL | Analisar C e Kotlin/Java com build manual; não cobre Rust |
 | Release APK | Reexecutar CI, Security e CodeQL; assinar APK; atestar origem; publicar prerelease |
 | Dependabot | Propor atualizações semanais de Actions, Cargo e Gradle |
+| Pipeline feedback | Abrir ou atualizar issue com metadados de execução que falhou; ativação após merge em main |
 
 Actions externas são fixadas por SHA completo. Dependabot atualiza por PR;
 nenhuma atualização recebe aprovação automática. Tokens usam permissões mínimas
