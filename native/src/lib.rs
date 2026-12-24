@@ -1,4 +1,5 @@
 //! Native host bootstrap. Does not execute WebAssembly or boot Linux.
+pub mod wasm_manifest;
 use std::ffi::{c_char, CStr};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};

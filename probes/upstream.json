@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/pithings/unkernel",
+  "release": "v0.3.0-261211-8c60aa6",
+  "commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+  "asset": "unkernel-up.wasm",
+  "url": "https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6/unkernel-up.wasm",
+  "size": 11081691,
+  "sha256": "00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69",
+  "host_sources": {
+    "js/core/kernel.ts": "02f6394a7ef6d6a9df22cb640321ac19e5e569dc",
+    "js/core/wasi.ts": "fb17736791fafd11035cee367003cfd027fca7e2"
+  },
+  "binary_redistributed": false,
+  "note": "Reference-only input for M1. Does not select an Android runtime."
+}
