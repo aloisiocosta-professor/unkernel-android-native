@@ -55,6 +55,14 @@ ou a validade completa do módulo. A compilação pelo V8 é verificação separ
 O CLI `wasm-manifest` produz JSON para comparação com o inventário do V8.
 As assinaturas ainda precisam de extração completa antes de implementar o host.
 
+O workflow 51685960261 passou no commit
+`cb5f127d2720e8b05a415f7e9ac486fcd8b3bba7`: testes Rust, Clippy, comparação
+dos 84 imports e prova JSPI. O scanner encontrou memória importada de 32 bits,
+não compartilhada, com mínimo de 175 páginas e máximo de 65.536 páginas Wasm.
+Esses limites declarados não medem o consumo real nem a RAM necessária ao boot.
+Relatórios disponíveis em
+https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51685960261 .
+
 ## Reprodução
 
 1. Baixar a URL fixada em `probes/upstream.json` e verificar tamanho e SHA-256.
@@ -65,8 +73,9 @@ As assinaturas ainda precisam de extração completa antes de implementar o host
    CAMINHO_DO_MODULO CAMINHO_DO_JSON_RUST`.
 
 O workflow `Wasm engine probe` executa esses passos e guarda somente relatórios.
-Os testes Node foram executados localmente; a verificação Rust e sua comparação
-com o módulo real ficam pendentes até concluir o workflow correspondente.
+Os testes Node foram executados localmente. Rust e a comparação com o módulo
+real foram executados no workflow acima. Novos commits exigem consultar suas
+próprias execuções; o resultado não deve ser transferido automaticamente.
 
 ## Próximo experimento
 
@@ -75,6 +84,14 @@ mantendo interface Android sem WebView. Essa alternativa pode preservar JSPI
 por meio de um adaptador JavaScript interno; não implica reescrever o kernel.
 Ainda precisa provar build Android ARM64, interface do host, memória, ciclo de
 vida e a troca de tarefas do kernel real. A decisão permanece aberta.
+
+O README atual de rusty_v8 documenta cross-compilation para
+`aarch64-linux-android` com `V8_FROM_SOURCE=1`. O trecho correspondente de
+`build.rs` também trata Android. Foram consultados o README (blob
+`f641abd592d346a0d970809355fffd038cc992be`) e esse arquivo (blob
+`d777ae27330dfe9c471c9f7bfac74a3f388be42f`), não o repositório integral.
+Isso é evidência de um caminho de build documentado, não de um build realizado
+neste projeto. Fixar uma versão do binding antes do experimento de incorporação.
 
 Wasmtime também permanece candidato a investigar. Sua API assíncrona, por si
 só, não demonstra que as tarefas do kernel possam manter chamadas concorrentes
