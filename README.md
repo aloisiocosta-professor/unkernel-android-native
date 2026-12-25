@@ -106,3 +106,7 @@ registra evidências e rejeita dependências inválidas/falhas intermitentes. Co
 o documento para os comandos e limites. Este primeiro perfil valida a infraestrutura;
 não comprova boot Linux, teste físico nem autorização de release.
 
+
+## Preparação do executor
+
+A [prova M1](docs/ENGINE-PROBE.md) fixa o módulo e exercita inventário/JSPI de referência. Não incorpora runtime ao APK nem comprova boot Linux. A reconciliação com a baseline e a execução Android permanecem pendentes.

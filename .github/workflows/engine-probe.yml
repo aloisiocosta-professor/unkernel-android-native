@@ -1,0 +1,60 @@
+name: Wasm engine probe
+on:
+  pull_request:
+    paths:
+      - 'native/**'
+      - 'scripts/probe/**'
+      - 'probes/**'
+      - '.github/workflows/engine-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: engine-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference:
+    name: Pinned kernel inventory and JSPI reference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Prepare Rust
+        run: |
+          rustup toolchain install 1.85.1 --profile minimal --component clippy
+          rustup default 1.85.1
+      - name: Test scanner and Rust host
+        run: |
+          cargo test --manifest-path native/Cargo.toml --locked
+          cargo clippy --manifest-path native/Cargo.toml --all-targets --locked -- -D warnings
+      - name: Download and verify fixed upstream module
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          source = json.loads(Path('probes/upstream.json').read_text())
+          with urllib.request.urlopen(source['url'], timeout=60) as response:
+              data = response.read(source['size'] + 1)
+          assert len(data) == source['size'], 'Wrong module size'
+          assert hashlib.sha256(data).hexdigest() == source['sha256'], 'Wrong module digest'
+          Path(os.environ['RUNNER_TEMP'], 'unkernel-up.wasm').write_bytes(data)
+          PY
+      - name: Compare Rust scanner with reference engine and test JSPI
+        run: |
+          cargo run --manifest-path native/Cargo.toml --bin wasm-manifest --locked -- \
+            "$RUNNER_TEMP/unkernel-up.wasm" > "$RUNNER_TEMP/rust-manifest.json"
+          node scripts/probe/inventory.cjs "$RUNNER_TEMP/unkernel-up.wasm" \
+            "$RUNNER_TEMP/rust-manifest.json" > "$RUNNER_TEMP/engine-reference.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wasm-engine-probe-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/rust-manifest.json
+            ${{ runner.temp }}/engine-reference.json
+          if-no-files-found: error
+          retention-days: 14

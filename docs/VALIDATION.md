@@ -66,5 +66,5 @@ resultados desse commit não devem ser atribuídos a commits posteriores sem
 conferir suas próprias execuções.
 
 
-## Pipeline v0.1.2 em desenvolvimento
-A proposta do PR #81 substitui publicação na construção por candidato, coleta de evidências e publicação dos mesmos bytes com aprovação exata. Consulte [RELEASE_AUTOMATION.md](RELEASE_AUTOMATION.md). Certificado, configuração administrativa, revisão e validação física continuam pendentes. Relatos anteriores deste documento são históricos e não qualificam a nova versão.
+## Fundação v0.1.2
+A prova do executor usa agora a fundação do PR #81, com candidato/evidência/publicação separados. Consulte RELEASE_AUTOMATION.md e os checks do commit integrado. As evidências M1 anteriores são históricas; a prova não incorpora runtime ao APK nem comprova boot Linux.

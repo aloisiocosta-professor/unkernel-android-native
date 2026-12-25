@@ -48,7 +48,7 @@ ou variante reduzida para 32 bits, dispositivos e múltiplas CPUs opcionais.
 | Marco | Entrega | Evidência exigida | Estado |
 |---|---|---|---|
 | M0 | Android → JNI → Rust e arquivo privado | APK compilado, contador continua após encerrar processo | Código entregue; validação Android pendente |
-| M1 | Compatibilidade do executor | Módulo upstream fixado; imports classificados; suspensão/retomada e `ret_from_fork` demonstrados | Pendente |
+| M1 | Compatibilidade do executor | Módulo upstream fixado; imports classificados; suspensão/retomada e `ret_from_fork` demonstrados | Parcial: módulo fixado, inventário e JSPI de referência; ABI real e Android pendentes |
 | M2 | Linux mínimo | `_start`, console real e `/init` com código de saída registrado | Pendente |
 | M3 | Shell Alpine | Executar `uname`, `echo` e processos filhos reais | Pendente |
 | M4 | Disco convidado | Arquivo criado no Linux sobrevive ao encerramento normal e reinício | Pendente |
@@ -57,6 +57,8 @@ ou variante reduzida para 32 bits, dispositivos e múltiplas CPUs opcionais.
 O diagnóstico de M0 não comprova M1–M5. Compilar uma biblioteca Android não
 comprova compatibilidade com o kernel. Uma função assíncrona do executor não
 comprova, sozinha, equivalência às pilhas e reentradas de JSPI.
+
+O experimento executado e seus limites estão em `docs/ENGINE-PROBE.md`.
 
 ## Experimento decisivo de M1
 
