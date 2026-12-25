@@ -3,8 +3,9 @@
 Base de aplicativo Android com interface nativa, núcleo Rust e ponte JNI mínima
 em C. Destino: `arm64-v8a`, incluindo o Moto G15. Sem WebView.
 
-**Estado: código inicial, ainda sem compilação Android validada. Não inicializa
-Linux, não executa WebAssembly e não contém terminal nem imagem Alpine.**
+**Estado: base de diagnóstico; APK compilado no CI do PR #19, ainda sem
+validação física. Não inicializa Linux, não executa WebAssembly e não contém
+terminal nem imagem Alpine. As alterações do PR #19 aguardam integração.**
 
 Repositório: https://github.com/aloisiocosta-professor/unkernel-android-native
 
@@ -22,6 +23,21 @@ nas issues futuras de `docs/issues/`.
 A versão 0.1.1 deste pacote atualiza o planejamento; a implementação continua
 sendo a base de diagnóstico descrita abaixo. O executor ainda não foi integrado.
 Consulte `docs/ROADMAP.md` para a ordem e os critérios de entrega.
+
+## Planejamento completo e versões
+
+O [plano mestre](docs/planning/MASTER_PLAN.md) organiza 13 versões e 55 tarefas.
+O [índice completo](docs/planning/VERSION_INDEX.md) liga todas as issues e sub-issues;
+a [matriz de funcionalidades](docs/planning/FEATURE_MATRIX.md) relaciona capacidades
+do original, responsáveis e validação. A [política de release](docs/planning/RELEASE_POLICY.md)
+exige issue por versão e publicação do mesmo APK assinado que foi validado.
+Esse gate automático ainda será implementado em #37; criar o plano não implementa
+as funcionalidades. A paridade obrigatória está prevista para v1.0.0, com melhorias
+e a variante sem Wasm em etapas condicionais posteriores.
+
+Estado de integração em 24/12/2026: APK diagnóstico compilado no CI do PR #19,
+ainda sem teste físico ou boot Linux. PR #19 e a prova parcial de executor #21
+aguardam integração; os documentos do plano registram essa distinção.
 
 ## O que o código faz
 

@@ -1,9 +1,8 @@
 name: CI
 on:
   push:
-    branches: [main, develop, 'feature/**', 'fix/**', 'chore/**', 'release/**']
-  pull_request:
     branches: [main, develop]
+  pull_request:
   merge_group:
   workflow_dispatch:
   workflow_call:
@@ -66,6 +65,8 @@ jobs:
           "$(go env GOPATH)/bin/actionlint" -shellcheck=""
           bash -n scripts/*.sh
           python3 scripts/check-config.py
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          node --test scripts/test-feedback.cjs
   gate:
     name: CI Gate
     if: always()
