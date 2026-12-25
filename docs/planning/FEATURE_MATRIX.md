@@ -16,7 +16,7 @@ Cada grupo abaixo corresponde a uma tarefa real, tem versão, dependências, fon
 | [#2](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/2) | Executor incorporado compatível com o kernel real |
 | [#3](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/3) | Imports e serviços do hospedeiro; boot Linux |
 | [#4](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/4) | Terminal/PTY conectado a shell real |
-| [#6](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/6) | Ciclo de vida e qualificação do primeiro incremento funcional |
+| [#6](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/6) | Ciclo de vida e qualificação funcional com persistência (v0.3.0; depende de #4/#5) |
 | [#5](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/5) | Persistência real do disco convidado |
 | [#7](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/7), [#8](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/8), [#9](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/9), [#10](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/10) | Variante sem Wasm: viabilidade, portabilidade, integração e comparação |
 
@@ -744,7 +744,7 @@ Validação exigida:
 
 Também se aplicam os critérios cumulativos da issue de versão, a regressão dos incrementos anteriores e a política de evidência.
 
-## QUAL-04 — Validar gate final e emitir APK estável com rastreabilidade integral
+## QUAL-04 — Validar gate final e preparar APK estável rastreável
 
 Issue [#71](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/71) · versão v1.0.0 · risco high · dependências: [#69](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/69), [#70](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/70), [#37](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/37). Fonte primária: [referência](https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md).
 
@@ -761,7 +761,7 @@ Validação exigida:
 - Todas as versões obrigatórias anteriores estão validadas
 - Evidências pertencem ao mesmo commit/artefato de release ou equivalência demonstrada
 - Mudança após validação invalida a aprovação
-- Publicar somente após autorização e verificação final; fechar raiz depois da publicação confirmada
+- Demonstrar gate de autorização/verificação e preparar candidato estável validado; publicação e encerramento após conferência pertencem à issue de versão #32
 
 Também se aplicam os critérios cumulativos da issue de versão, a regressão dos incrementos anteriores e a política de evidência.
 

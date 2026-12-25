@@ -22,6 +22,8 @@ O estado do Project é apoio visual. Nunca é a única evidência. Reprovação,
 
 v0.x é prerelease experimental. A primeira release estável v1.0.0 exige #68–#71 e toda a matriz obrigatória. Melhorias e variantes condicionais têm sua própria qualificação. A identificação SemVer planejada não obriga publicar uma versão inviável.
 
+As tarefas #11 e #71 validam e preparam o candidato. A publicação efetiva pertence à issue de versão (#23/#32), encerrada depois da conferência. A obrigação de publicar não é um requisito de fechamento de uma tarefa que precisa estar fechada antes da publicação. Essa separação preserva todos os testes e evita dependência circular.
+
 ## Gate a implementar em #37
 
 Manifesto legível por máquina com schema versionado e validação estrita: issue da versão, filhos obrigatórios, critérios/IDs de teste, links das execuções/PRs, perfil, commit, versão, APK e hash, assinatura pública e aprovação. Verificar identidade/autorização da aprovação por mecanismo estabelecido do GitHub; não confiar em JSON editável ou texto de issue como autorização isolada. Permissões mínimas, ações fixadas e segredos só no contexto de release. Nunca executar código/artefato vindo de comentário ou PR não confiável no job privilegiado.

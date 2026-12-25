@@ -26,8 +26,7 @@
       "existing": [
         2,
         3,
-        4,
-        6
+        4
       ],
       "scope": "required"
     },
@@ -38,7 +37,8 @@
         "0.2.0"
       ],
       "existing": [
-        5
+        5,
+        6
       ],
       "scope": "required"
     },
@@ -944,7 +944,7 @@
     {
       "key": "QUAL-04",
       "version": "1.0.0",
-      "title": "Validar gate final e emitir APK estável com rastreabilidade integral",
+      "title": "Validar gate final e preparar APK estável rastreável",
       "features": [
         "Issue de release v1.0.0",
         "Evidências de cada filha",
@@ -956,7 +956,7 @@
         "Todas as versões obrigatórias anteriores estão validadas",
         "Evidências pertencem ao mesmo commit/artefato de release ou equivalência demonstrada",
         "Mudança após validação invalida a aprovação",
-        "Publicar somente após autorização e verificação final; fechar raiz depois da publicação confirmada"
+        "Demonstrar gate de autorização/verificação e preparar candidato estável validado; publicação e encerramento após conferência pertencem à issue de versão #32"
       ],
       "depends": [
         "QUAL-02",

@@ -34,7 +34,7 @@
           "number": 11,
           "id": 7253984731,
           "key": "EXISTING-11",
-          "title": "DevSecOps: configurar assinatura permanente e validar primeira prerelease APK"
+          "title": "DevSecOps: preparar assinatura permanente e candidato APK validado"
         },
         {
           "number": 20,
@@ -77,8 +77,7 @@
       "existing": [
         2,
         3,
-        4,
-        6
+        4
       ],
       "scope": "required",
       "issue": 24,
@@ -101,12 +100,6 @@
           "id": 7253965918,
           "key": "EXISTING-4",
           "title": "V1-04 — Conectar terminal Android ao shell Linux real"
-        },
-        {
-          "number": 6,
-          "id": 7253966355,
-          "key": "EXISTING-6",
-          "title": "V1-06 — Validar ciclo de vida e entregar a primeira versão funcional ARM64"
         },
         {
           "key": "CORE-01",
@@ -133,7 +126,8 @@
         "0.2.0"
       ],
       "existing": [
-        5
+        5,
+        6
       ],
       "scope": "required",
       "issue": 25,
@@ -168,6 +162,12 @@
           "id": 7259809397,
           "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/43",
           "title": "Entregar backup, restauração, modo seguro e migrações de disco"
+        },
+        {
+          "number": 6,
+          "id": 7253966355,
+          "key": "EXISTING-6",
+          "title": "V1-06 — Validar ciclo de vida e entregar a primeira versão funcional ARM64"
         }
       ]
     },
@@ -482,7 +482,7 @@
           "number": 71,
           "id": 7259815102,
           "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/71",
-          "title": "Validar gate final e emitir APK estável com rastreabilidade integral"
+          "title": "Validar gate final e preparar APK estável rastreável"
         }
       ]
     },
@@ -1522,7 +1522,7 @@
     {
       "key": "QUAL-04",
       "version": "1.0.0",
-      "title": "Validar gate final e emitir APK estável com rastreabilidade integral",
+      "title": "Validar gate final e preparar APK estável rastreável",
       "features": [
         "Issue de release v1.0.0",
         "Evidências de cada filha",
@@ -1534,7 +1534,7 @@
         "Todas as versões obrigatórias anteriores estão validadas",
         "Evidências pertencem ao mesmo commit/artefato de release ou equivalência demonstrada",
         "Mudança após validação invalida a aprovação",
-        "Publicar somente após autorização e verificação final; fechar raiz depois da publicação confirmada"
+        "Demonstrar gate de autorização/verificação e preparar candidato estável validado; publicação e encerramento após conferência pertencem à issue de versão #32"
       ],
       "depends": [
         "QUAL-02",

@@ -26,7 +26,7 @@ O APK atual é diagnóstico Rust/JNI, compilado em CI e sem boot Linux ou valida
 
 O [índice de versões](VERSION_INDEX.md) contém todas as 69 issues: 1 mestre, 13 versões e 55 tarefas, sendo 43 novas e 12 reaproveitadas. Cada tarefa tem uma única versão responsável. As relações nativas de sub-issues foram conferidas pela API do GitHub; links de dependência não significam tarefa concluída.
 
-Executar uma fatia funcional por vez. Prioridade imediata: #36 inventário/baseline; #37 gate de evidências; #38 infraestrutura de validação; concluir #1/#11/#20. Depois provar executor/boot/terminal antes de ampliar funcionalidades. Rede, gráficos e hardware dependem dessa fundação. O marco inicial v0.2.0 entrega boot e terminal; persistência ampla fica em v0.3.0. O produto completo exige v1.0.0.
+Executar uma fatia funcional por vez. Prioridade imediata: #36 inventário/baseline; #37 gate de evidências; #38 infraestrutura de validação; concluir #1/#11/#20. Depois provar executor/boot/terminal antes de ampliar funcionalidades. Rede, gráficos e hardware dependem dessa fundação. O marco inicial v0.2.0 entrega boot e terminal; persistência e a qualificação funcional original #6 ficam em v0.3.0, pois #6 depende de #5. O produto completo exige v1.0.0.
 
 Não há datas ou promessa de duração. Estimar cada tarefa após reproduzir sua base e provar a integração de maior risco. Atualizar a estimativa na issue com premissas, capacidade individual e bloqueios. Trabalho de pesquisa não recebe estimativa de implementação garantida. Dispositivos e orçamento indisponíveis bloqueiam a qualificação correspondente; não justificam aprovação fictícia.
 
