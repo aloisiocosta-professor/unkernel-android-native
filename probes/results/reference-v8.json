@@ -1,0 +1,570 @@
+{
+  "upstream": {
+    "repository": "https://github.com/pithings/unkernel",
+    "release": "v0.3.0-261211-8c60aa6",
+    "commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+    "asset": "unkernel-up.wasm",
+    "url": "https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6/unkernel-up.wasm",
+    "size": 11081691,
+    "sha256": "00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69",
+    "host_sources": {
+      "js/core/kernel.ts": "02f6394a7ef6d6a9df22cb640321ac19e5e569dc",
+      "js/core/wasi.ts": "fb17736791fafd11035cee367003cfd027fca7e2"
+    },
+    "binary_redistributed": false,
+    "note": "Reference-only input for M1. Does not select an Android runtime."
+  },
+  "engine": {
+    "node": "v24.24.0",
+    "v8": "13.6.233.17-node.66",
+    "architecture": "x64",
+    "platform": "linux"
+  },
+  "moduleCompiled": true,
+  "kernelInstantiated": false,
+  "kernelBooted": false,
+  "androidVerified": false,
+  "engineSelectedForAndroid": false,
+  "jspi": {
+    "sameInstanceTwoStacks": true,
+    "preservedLocals": true,
+    "timerResume": true,
+    "rejectionPropagation": true,
+    "synchronousImport": true,
+    "order": [
+      "park:10",
+      "park:20",
+      "resume:10=80",
+      "resume:20=110"
+    ],
+    "scope": "reference engine only; no kernel boot; no Android validation"
+  },
+  "imports": [
+    {
+      "module": "env",
+      "name": "memory",
+      "kind": "memory",
+      "category": "imported-memory"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_switch_to",
+      "kind": "function",
+      "category": "suspending"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_snapshot_point",
+      "kind": "function",
+      "category": "suspending"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "random_get",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_dump_stacktrace",
+      "kind": "function",
+      "category": "synchronous-diagnostic"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": "function",
+      "category": "suspending"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_write",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_read",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "poll_oneoff",
+      "kind": "function",
+      "category": "suspending"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "sched_yield",
+      "kind": "function",
+      "category": "suspending"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "args_sizes_get",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "args_get",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_prestat_get",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "path_open",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_close",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "fd_filestat_get",
+      "kind": "function",
+      "category": "synchronous-wasi"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_fb_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_fb_mode",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_fb_attach",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_features",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_set_features",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_config",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_status",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_queue_max",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_queue_set",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_interrupt",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_virtio_notify",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_console_size",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_set_signals",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_status",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_read",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_write",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_open",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_close",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_serial_config",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_block_info",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_block_reap",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_block_submit",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_shm_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_shm_request",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_shm_reply",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_shm_detach",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_shm_attach",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_net_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_net_rx_len",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_net_recv",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_net_send",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_port",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_cancel",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_port_op",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_reap",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_changed",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_usb_submit",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_input_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_input_read",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_input_state",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_camera_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_camera_frame",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_camera_stream",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_status",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_info",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_rx_len",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_recv",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_open",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_close",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_bt_send",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_sound_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_sound_capture_event",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_sound_event",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_sound_read",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_sound_write",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_vsock_init",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_vsock_send",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_vsock_rx_len",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_vsock_recv",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "wasm_driver_vsock_keep",
+      "kind": "function",
+      "category": "synchronous-device"
+    },
+    {
+      "module": "unkernel",
+      "name": "kw_host_jit_caps",
+      "kind": "function",
+      "category": "jit-host"
+    },
+    {
+      "module": "unkernel",
+      "name": "kw_host_jit_free",
+      "kind": "function",
+      "category": "jit-host"
+    },
+    {
+      "module": "unkernel",
+      "name": "kw_host_jit_compile",
+      "kind": "function",
+      "category": "jit-host"
+    }
+  ],
+  "requiredExports": [
+    {
+      "name": "ret_from_fork",
+      "kind": "function"
+    },
+    {
+      "name": "_start",
+      "kind": "function"
+    },
+    {
+      "name": "wasm_host_irqs",
+      "kind": "global"
+    },
+    {
+      "name": "_end",
+      "kind": "global"
+    }
+  ],
+  "targetFeaturesRawHex": [
+    "082b0f6d757461626c652d676c6f62616c732b136e6f6e7472617070696e672d6670746f696e742b0b62756c6b2d6d656d6f72792b087369676e2d6578742b0f7265666572656e63652d74797065732b0a6d756c746976616c75652b0f62756c6b2d6d656d6f72792d6f70742b1663616c6c2d696e6469726563742d6f7665726c6f6e67"
+  ],
+  "rustManifest": null
+}

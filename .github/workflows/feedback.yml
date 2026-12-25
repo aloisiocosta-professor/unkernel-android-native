@@ -1,7 +1,7 @@
 name: Pipeline feedback
 on:
   workflow_run:
-    workflows: [CI, Security, CodeQL, Dependency review, Release APK]
+    workflows: [CI, Security, CodeQL, Dependency review, Engineering harness, Release gate CodeQL, Automation CodeQL, Solo integration tests, Solo PR integration, Post-merge verification, Build APK candidate, Publish validated APK]
     types: [completed]
 permissions:
   contents: read

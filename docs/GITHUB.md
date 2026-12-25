@@ -85,3 +85,7 @@ adicionar CI Gate, Dependency audit, CodeQL analysis e Dependency review depois
 de registradas as execuções. A proteção de develop e o ambiente de release
 ainda precisam ser configurados e verificados. A confirmação administrativa
 não substitui essa verificação de cada opção.
+
+
+## Pipeline v0.1.2 em desenvolvimento
+A proposta do PR #81 substitui publicação na construção por candidato, coleta de evidências e publicação dos mesmos bytes com aprovação exata. Consulte [RELEASE_AUTOMATION.md](RELEASE_AUTOMATION.md). Certificado, configuração administrativa, revisão e validação física continuam pendentes. Relatos anteriores deste documento são históricos e não qualificam a nova versão.
