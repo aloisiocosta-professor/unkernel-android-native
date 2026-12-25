@@ -24,6 +24,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         if index > 0 { println!(","); }
         print!("{{\"module\":{},\"name\":{},\"kind\":{}", quoted(&import.module), quoted(&import.name), quoted(import.kind));
         if let Some(kind) = import.function_type { print!(",\"function_type_index\":{kind}"); }
+        if let Some(signature) = &import.function_signature {
+            let parameters = signature.parameters.iter().map(|value| quoted(value.name())).collect::<Vec<_>>().join(",");
+            let results = signature.results.iter().map(|value| quoted(value.name())).collect::<Vec<_>>().join(",");
+            print!(",\"function_signature\":{{\"parameters\":[{parameters}],\"results\":[{results}]}}");
+        }
         if let Some(memory) = &import.memory {
             let maximum = memory.maximum_pages.map(|m| quoted(&m.to_string())).unwrap_or_else(|| "null".into());
             print!(",\"memory\":{{\"minimum_pages\":{},\"maximum_pages\":{},\"shared\":{},\"memory64\":{}}}",

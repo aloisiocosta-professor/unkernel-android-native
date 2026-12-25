@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { probe } = require('./jspi.cjs');
+const { verifySignatures } = require('./signatures.cjs');
 const source = require('../../probes/upstream.json');
 
 const suspending = new Set([
@@ -35,10 +36,12 @@ async function inventory(path, rustPath) {
   for (const name of requiredExports) assert(exports.some(item => item.name === name), `missing ${name}`);
   for (const key of suspending) assert(imports.some(item => `${item.module}.${item.name}` === key), `missing ${key}`);
   let rustManifest = null;
+  let signatureVerification = null;
   if (rustPath) {
     rustManifest = JSON.parse(fs.readFileSync(rustPath, 'utf8'));
     assert.deepEqual(rustManifest.imports.map(({ module, name, kind }) => ({ module, name, kind })),
       imports.map(({ module, name, kind }) => ({ module, name, kind })));
+    signatureVerification = verifySignatures(bytes, rustManifest.imports);
   }
   return {
     upstream: source, engine: { node: process.version, v8: process.versions.v8, architecture: process.arch, platform: process.platform },
@@ -46,7 +49,7 @@ async function inventory(path, rustPath) {
     engineSelectedForAndroid: false, jspi: await probe(), imports,
     requiredExports: exports.filter(item => requiredExports.includes(item.name)),
     targetFeaturesRawHex: WebAssembly.Module.customSections(module, 'target_features').map(item => Buffer.from(item).toString('hex')),
-    rustManifest,
+    rustManifest, signatureVerification,
   };
 }
 module.exports = { classify, inventory };
