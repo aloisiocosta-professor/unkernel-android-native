@@ -8,12 +8,12 @@
 | Resolução do caminho CMake até o núcleo Rust | Passou |
 | Compilação C com `-Wall -Wextra -Werror` | Passou |
 | Ponte JNI: seis casos com stub Rust | Passou com AddressSanitizer e UndefinedBehaviorSanitizer |
-| Testes Rust | Não executados: cargo/rustc ausentes |
-| Clippy | Não executado: Rust ausente |
-| Gradle, compilação cruzada e APK | Não executados: Rust, Gradle, SDK e NDK ausentes |
+| Testes Rust | Passaram no GitHub Actions; cinco testes reais |
+| Clippy | Passou no GitHub Actions |
+| Gradle, compilação cruzada e APK | Passaram no CI do commit 930c05b; APK debug ARM64 disponível como artefato |
 | Teste em Android/Moto G15 | Não executado |
 | Inicialização do kernel Linux | Não implementada |
-| Workflow GitHub Actions | Arquivo preparado, não executado nem publicado |
+| Workflow GitHub Actions | CI, Security, CodeQL e Dependency review passaram no commit 930c05b |
 
 A máquina tem runtime Java, mas não possui cabeçalhos JNI do JDK. Para verificar
 somente a ponte C, foram usados cabeçalhos oficiais do OpenJDK em diretório
@@ -33,5 +33,34 @@ exceção JNI pendente e encaminhamento de caminho válido/retorno do Rust. O st
 retorna 42; esse teste não executa o núcleo Rust nem o Android.
 
 O script Android interrompeu corretamente com `Ferramenta ausente: cargo`.
-Nenhum APK foi produzido. A base deve ser compilada e testada antes de ser
-apresentada como aplicativo funcional.
+Naquela verificação local inicial nenhum APK foi produzido. Posteriormente,
+o CI remoto gerou um APK debug; a base ainda precisa de teste no aparelho e de
+integração do Linux antes de ser apresentada como ambiente Linux funcional.
+
+## Primeira execução remota
+
+Commit: `158cb971f2454b6939a1019dcbe0310064e0d7c2`.
+
+CI: https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51650014588
+
+Os testes Rust, Clippy, actionlint e verificação de configuração passaram.
+O setup Android falhou com `sdkmanager: command not found`. A auditoria com
+cargo-audit 0.21.2 falhou ao interpretar o formato atual da base RustSec.
+Foi preparada uma correção com setup-android explícito e cargo-audit 0.23.0
+usando Rust 1.88.0 para a ferramenta. O núcleo continua em Rust 1.85.1.
+A correção foi validada nas execuções do commit 930c05b listadas abaixo.
+
+## Estado remoto verificado
+
+Commit: `930c05bdbbaa95cf700b009ed453fd223cf3dd5c`.
+
+| Workflow | Execução | Resultado |
+|---|---|---|
+| CI | 51653609154 | Sucesso, com APK ARM64 debug, assinatura e alinhamento verificados |
+| Security | 51653609035 | Sucesso |
+| CodeQL | 51653609313 | Sucesso |
+| Dependency review | 51653609119 | Sucesso |
+
+O APK é um artefato do PR, não uma release publicada a partir de main. Os
+resultados desse commit não devem ser atribuídos a commits posteriores sem
+conferir suas próprias execuções.

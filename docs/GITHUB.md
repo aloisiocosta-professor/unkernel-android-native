@@ -22,6 +22,7 @@ autor não consegue aprovar seu PR. Nesse caso, manter o PR aberto para revisão
 | CodeQL | Analisar C e Kotlin/Java com build manual; não cobre Rust |
 | Release APK | Reexecutar CI, Security e CodeQL; assinar APK; atestar origem; publicar prerelease |
 | Dependabot | Propor atualizações semanais de Actions, Cargo e Gradle |
+| Pipeline feedback | Abrir ou atualizar issue com metadados de execução que falhou; ativação após merge em main |
 
 Actions externas são fixadas por SHA completo. Dependabot atualiza por PR;
 nenhuma atualização recebe aprovação automática. Tokens usam permissões mínimas
@@ -32,8 +33,10 @@ consultar o histórico de Actions e registrar eventuais bloqueios.
 ## Releases
 
 Disparar `Release APK` manualmente na branch main, informando a versão SemVer
-sem `v`. O workflow confere a versão no Cargo e no Android, a branch protegida
-e o commit de origem. Recusa substituir release existente.
+sem `v`. O workflow confere a versão no Cargo e no Android, a branch protegida,
+os quatro checks obrigatórios aplicados a todos e o commit de origem. Repete a
+verificação antes de publicar e recusa substituir release existente. Uma main
+marcada como protegida, mas sem os checks exigidos, não habilita a publicação.
 
 O nome do APK é `unkernel-native-VERSAO-arm64-v8a.apk`. A release inclui
 `SHA256SUMS`, metadados de build e atestado de origem. Enquanto o aplicativo for
@@ -75,3 +78,10 @@ obrigatórios, automações e execução real dos pipelines. Não registrar uma 
 como aplicada até confirmar sua persistência no GitHub. Autenticação adicional
 do GitHub pode impedir salvar configurações administrativas; registrar o bloqueio
 sem enfraquecer a proteção.
+
+Estado confirmado pela API após a confirmação administrativa: main está
+protegida, porém a lista de checks obrigatórios ainda está vazia. É necessário
+adicionar CI Gate, Dependency audit, CodeQL analysis e Dependency review depois
+de registradas as execuções. A proteção de develop e o ambiente de release
+ainda precisam ser configurados e verificados. A confirmação administrativa
+não substitui essa verificação de cada opção.
