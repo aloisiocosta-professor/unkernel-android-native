@@ -27,4 +27,3 @@ if __name__ == '__main__':
     except (ValueError, KeyError, TypeError) as error:
         sys.exit(str(error))
     print('Release source verified: main and required checks')
-

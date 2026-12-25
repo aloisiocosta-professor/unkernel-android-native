@@ -3,7 +3,6 @@ on:
   push:
     branches: [main, develop]
   pull_request:
-    branches: [main, develop]
   schedule:
     - cron: '17 8 * * 1'
   workflow_dispatch:
@@ -26,4 +25,3 @@ jobs:
       - run: cargo audit --file native/Cargo.lock --deny warnings
       - name: Reject unpinned Actions and unsafe triggers
         run: python3 scripts/check-config.py
-
