@@ -1,38 +1,39 @@
-name: Release APK
+name: Build APK candidate
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version without v; must match Cargo and Android (example: 0.1.1)'
+        description: 'Reviewed version without v; candidate only, never publishes'
         required: true
         type: string
 permissions:
   contents: read
+  issues: read
 concurrency:
-  group: release-main
+  group: candidate-main
   cancel-in-progress: false
 jobs:
   eligibility:
-    name: Verify protected main and version
+    name: Verify candidate source
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    outputs:
+      parent: ${{ steps.source.outputs.parent }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Check release source
+          fetch-depth: 2
+      - name: Require reviewed source and release issue
+        id: source
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .protected)" = true
-          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
           python3 scripts/check-config.py --release "$VERSION"
-          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'Version already released; refusing to replace assets' >&2
-            exit 1
-          fi
+          python3 -m scripts.release.cli prepare --version "$VERSION"
+          echo "parent=$(git rev-parse HEAD^)" >> "$GITHUB_OUTPUT"
   ci:
     needs: eligibility
     uses: ./.github/workflows/ci.yml
@@ -45,11 +46,39 @@ jobs:
       contents: read
       security-events: write
     uses: ./.github/workflows/codeql.yml
+  harness:
+    needs: eligibility
+    uses: ./.github/workflows/engineering-harness.yml
+  release-gate-analysis:
+    needs: eligibility
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/release-gate-codeql.yml
+  dependency-review:
+    name: Dependency review
+    needs: eligibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48
+        with:
+          base-ref: ${{ needs.eligibility.outputs.parent }}
+          head-ref: ${{ github.sha }}
+          fail-on-severity: high
   signed-apk:
-    name: Build and verify signed APK
-    needs: [ci, security, codeql]
+    name: Build and attest signed candidate
+    needs: [ci, security, codeql, harness, release-gate-analysis, dependency-review]
     runs-on: ubuntu-24.04
     environment: android-release
+    permissions:
+      contents: read
+      issues: read
+      id-token: write
+      attestations: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -60,43 +89,25 @@ jobs:
         run: |
           bash scripts/build-android.sh
           gradle --no-daemon :app:assembleRelease
-      - name: Sign and verify
+      - name: Sign and prepare immutable candidate
         env:
+          GH_TOKEN: ${{ github.token }}
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           VERSION: ${{ inputs.version }}
-        run: bash scripts/sign-release.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: signed-apk
-          path: dist/
-          if-no-files-found: error
-          retention-days: 7
-  publish:
-    name: Publish versioned APK from main
-    needs: signed-apk
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      id-token: write
-      attestations: write
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: signed-apk
-          path: dist
+        run: |
+          bash scripts/sign-release.sh
+          mkdir "$RUNNER_TEMP/signed-candidate"
+          cp "dist/unkernel-native-$VERSION-arm64-v8a.apk" "$RUNNER_TEMP/signed-candidate/candidate.apk"
+          python3 -m scripts.release.cli create --version "$VERSION" --output "$RUNNER_TEMP/signed-candidate"
       - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
         with:
-          subject-path: dist/*.apk
-      - name: Create tag and prerelease for current prototype
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-        run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .protected)" = true
-          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "Unkernel Native Android v$VERSION" \
-            --generate-notes --prerelease
+          subject-path: ${{ runner.temp }}/signed-candidate/candidate.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signed-apk-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/signed-candidate/
+          if-no-files-found: error
+          retention-days: 90

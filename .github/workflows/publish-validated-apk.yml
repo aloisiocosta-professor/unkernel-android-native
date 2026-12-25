@@ -1,0 +1,68 @@
+name: Publish validated APK
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version of the exact signed and validated APK'
+        required: true
+        type: string
+      candidate_run:
+        description: 'Completed candidate build run ID'
+        required: true
+        type: string
+      evidence_run:
+        description: 'Completed validation-record run ID'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  issues: read
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+jobs:
+  preflight:
+    name: Verify candidate before requesting approval
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verify-apk
+      - name: Verify live issues, checks, APK, attestation and evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          EVIDENCE_RUN: ${{ inputs.evidence_run }}
+        run: |
+          python3 -m scripts.release.cli preflight --version "$VERSION" \
+            --candidate-run "$CANDIDATE_RUN" --evidence-run "$EVIDENCE_RUN" \
+            --output "$RUNNER_TEMP/preflight"
+  publish:
+    name: Publish exact reviewed bytes
+    needs: preflight
+    environment: android-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+      checks: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verify-apk
+      - name: Revalidate approval, publish without rebuilding and verify assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          EVIDENCE_RUN: ${{ inputs.evidence_run }}
+        run: bash scripts/publish-approved.sh

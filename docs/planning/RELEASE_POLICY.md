@@ -1,6 +1,6 @@
 # Política de APK por issue de versão
 
-Contrato planejado em 24/12/2026. Implementação automática pendente em [#37](https://github.com/aloisiocosta-professor/unkernel-android-native/issues/37). A existência deste documento não altera workflows nem configura proteções.
+Contrato de 24/12/2026. Em 25/12 foi proposta [implementação automática](../RELEASE_AUTOMATION.md) em #37, separando candidato, evidências e publicação. Integração, configuração do certificado/ambiente e validação física continuam pendentes. A existência deste documento não aplica proteções administrativas.
 
 ## Estados e evidências
 
@@ -30,7 +30,7 @@ Manifesto legível por máquina com schema versionado e validação estrita: iss
 
 Testes negativos obrigatórios do gate: issue ausente/errada; tarefa aberta ou encerrada sem completar; evidência faltante; teste pulado/falho/flaky; mock como físico; commit divergente; APK/hash/assinatura divergentes; aprovação ausente ou anterior à alteração; versão/tag já publicada; origem fora de main; proteção/check obrigatório ausente; licença/fonte obrigatória ausente. Falha fecha o caminho de publicação, sem fallback permissivo.
 
-O workflow atual compila/assina/publica após verificações técnicas, mas não verifica integralmente issue, aceite físico e aprovação do hash. #37 deverá separar construção do candidato de publicação. Retenção de artefato deve durar toda a validação; artefato expirado exige novo candidato e nova aprovação. Nenhuma evidência deve inventar resultado ou converter falta de acesso em sucesso.
+O workflow original compilava/assinava/publicava após verificações técnicas, sem gate integral de issue, evidência física e aprovação do hash. A proposta de #37 separa construção e publicação e valida essas condições; sua operação real ainda exige evidências e configuração. Retenção de artefato deve durar toda a validação; artefato expirado exige novo candidato e nova aprovação. Nenhuma evidência deve inventar resultado ou converter falta de acesso em sucesso.
 
 ## Regressão e manutenção
 
