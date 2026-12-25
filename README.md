@@ -97,3 +97,10 @@ Ao integrar o projeto original, conservar avisos e cumprir as licenças de cada
 componente. Não presumir que o kernel Linux é MIT.
 
 Projeto independente, sem afiliação declarada aos autores do unkernel.
+
+## Automação de engenharia
+
+O [harness, loop e grafo](docs/ENGINEERING_HARNESS.md) executa verificações limitadas,
+registra evidências e rejeita dependências inválidas/falhas intermitentes. Consulte
+o documento para os comandos e limites. Este primeiro perfil valida a infraestrutura;
+não comprova boot Linux, teste físico nem autorização de release.
