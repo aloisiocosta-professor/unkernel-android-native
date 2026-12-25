@@ -140,6 +140,16 @@ class ReleaseGateTests(unittest.TestCase):
         with self.assertRaises(GateError):
             verify_issues(self.spec, self.root, self.children, self.children)
 
+    def test_untracked_version_checklist_cannot_be_completed_automatically(self):
+        self.root['body'] += '\n## Extra scope\n- [ ] untracked mandatory work'
+        with self.assertRaises(GateError):
+            verify_issues(self.spec, self.root, self.children, self.children)
+
+    def test_admin_check_exemption_is_rejected(self):
+        self.branch['protection']['required_status_checks']['enforcement_level'] = 'non_admins'
+        with self.assertRaises(GateError):
+            verify_main(self.branch, self.checks, COMMIT, self.policy)
+
     def test_valid_build_run_provenance(self):
         verify_run(self.run, REPO, COMMIT, '.github/workflows/release.yml')
 
