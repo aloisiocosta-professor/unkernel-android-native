@@ -3,9 +3,9 @@
 Base de aplicativo Android com interface nativa, núcleo Rust e ponte JNI mínima
 em C. Destino: `arm64-v8a`, incluindo o Moto G15. Sem WebView.
 
-**Estado: base de diagnóstico; APK compilado no CI do PR #19, ainda sem
-validação física. Não inicializa Linux, não executa WebAssembly e não contém
-terminal nem imagem Alpine. As alterações do PR #19 aguardam integração.**
+**Estado: base de diagnóstico integrada à main pelo PR #87, com APK ARM64
+compilado e verificado no CI. Ainda sem validação física, boot Linux,
+executor WebAssembly no APK, terminal ou imagem Alpine.**
 
 Repositório: https://github.com/aloisiocosta-professor/unkernel-android-native
 
@@ -31,13 +31,15 @@ O [índice completo](docs/planning/VERSION_INDEX.md) liga todas as issues e sub-
 a [matriz de funcionalidades](docs/planning/FEATURE_MATRIX.md) relaciona capacidades
 do original, responsáveis e validação. A [política de release](docs/planning/RELEASE_POLICY.md)
 exige issue por versão e publicação do mesmo APK assinado que foi validado.
-O gate está proposto na automação de release de #37; operação de produção e
-validação física continuam pendentes. Criar o plano não implementa as funcionalidades. A paridade obrigatória está prevista para v1.0.0, com melhorias
+O gate de #37 foi implementado e integrado pelo PR #87; operação de produção,
+assinatura e validação física continuam pendentes. Criar o plano não implementa as funcionalidades. A paridade obrigatória está prevista para v1.0.0, com melhorias
 e a variante sem Wasm em etapas condicionais posteriores.
 
-Estado de integração em 24/12/2026: APK diagnóstico compilado no CI do PR #19,
-ainda sem teste físico ou boot Linux. PR #19 e a prova parcial de executor #21
-aguardam integração; os documentos do plano registram essa distinção.
+Estado observado em 25/12/2026: #19, #79, #80, #81, #21, #82 e #84 foram
+integrados em ordem, e o PR #87 promoveu o conjunto para main. Os nove workflows
+passaram no commit `e0257b13554e571e56d3286163af21ee5b4b59cb`.
+[CI e APK de diagnóstico](https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51797079250).
+A integração da prova parcial não equivale a runtime no APK nem boot Linux.
 
 ## O que o código faz
 
@@ -74,11 +76,11 @@ Os workflows CI, Security, Dependency review e CodeQL validam alterações.
 O pipeline separa construção do candidato, coleta de evidências e publicação
 dos mesmos bytes após aprovação explícita. Consulte [a automação de release](docs/RELEASE_AUTOMATION.md).
 O certificado público ainda não está configurado; o gate falha fechado. Não houve
-publicação nem qualificação física. A integração/configuração de produção permanece pendente.
+publicação nem qualificação física. A configuração de produção permanece pendente.
 
 ## Validação
 
-- `cargo test --manifest-path native/Cargo.toml --locked`: cinco testes Rust.
+- `cargo test --manifest-path native/Cargo.toml --locked`: testes do núcleo e do inventário Wasm.
 - `cargo clippy --manifest-path native/Cargo.toml --all-targets --locked -- -D warnings`.
 - `bash scripts/check-bridge.sh`: teste do limite JNI com ambiente JNI simulado.
 - `bash scripts/build-android.sh`: compilação cruzada + APK.
@@ -106,6 +108,12 @@ registra evidências e rejeita dependências inválidas/falhas intermitentes. Co
 o documento para os comandos e limites. Este primeiro perfil valida a infraestrutura;
 não comprova boot Linux, teste físico nem autorização de release.
 
+
+O [fluxo individual](docs/SOLO_AUTOMATION.md) dispensa revisão humana obrigatória
+para merge, preservando PR e checks. Main já exige os quatro checks iniciais;
+o reforço para oito e a proteção de develop aguardam a confirmação de identidade
+do GitHub. O bot recusa merges enquanto a proteção não exigir os oito checks.
+A aprovação específica de publicação de APK continua separada.
 
 ## Preparação do executor
 
