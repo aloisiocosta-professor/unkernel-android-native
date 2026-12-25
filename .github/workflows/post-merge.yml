@@ -1,0 +1,57 @@
+name: Post-merge verification
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: 'Exact merge commit, not a branch supplied by a PR'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify exact merged source
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          expected = os.environ['EXPECTED_SHA']
+          assert re.fullmatch('[a-f0-9]{40}', expected)
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert expected == actual == os.environ['GITHUB_SHA'], 'Source changed; verify the newer merge separately'
+          PY
+  ci:
+    needs: source
+    uses: ./.github/workflows/ci.yml
+  security:
+    needs: source
+    uses: ./.github/workflows/security.yml
+  codeql:
+    needs: source
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/codeql.yml
+  harness:
+    needs: source
+    uses: ./.github/workflows/engineering-harness.yml
+  python:
+    needs: source
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/release-gate-codeql.yml
+  javascript:
+    needs: source
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/automation-codeql.yml
