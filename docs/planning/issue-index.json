@@ -1,0 +1,1732 @@
+{
+  "root": {
+    "number": 22,
+    "id": 7259799885,
+    "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/22"
+  },
+  "baseline": {
+    "commit": "0dbb368c2a11c609a415c4dba2f379e6925e1df6",
+    "readme_blob": "fdaa65e836cf7e2f6f4159d6eb3da4577f510a83",
+    "release_module_commit": "8c60aa603a3e57e385b2abc7217702faf9a6cf81",
+    "date": "2026-12-24"
+  },
+  "phases": [
+    {
+      "version": "0.1.2",
+      "title": "Fundação, rastreabilidade e distribuição de diagnóstico",
+      "depends": [],
+      "existing": [
+        1,
+        11,
+        20
+      ],
+      "scope": "required",
+      "issue": 23,
+      "issue_id": 7259800108,
+      "children": [
+        {
+          "number": 1,
+          "id": 7253965267,
+          "key": "EXISTING-1",
+          "title": "V1-01 — Compilar e validar a base Android e Rust"
+        },
+        {
+          "number": 11,
+          "id": 7253984731,
+          "key": "EXISTING-11",
+          "title": "DevSecOps: configurar assinatura permanente e validar primeira prerelease APK"
+        },
+        {
+          "number": 20,
+          "id": 7254384621,
+          "key": "EXISTING-20",
+          "title": "DevSecOps: completar checks obrigatórios, proteção de develop e ambiente de release"
+        },
+        {
+          "key": "GOV-01",
+          "version": "0.1.2",
+          "number": 36,
+          "id": 7259807992,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/36",
+          "title": "Congelar baseline e matriz completa de paridade"
+        },
+        {
+          "key": "GOV-02",
+          "version": "0.1.2",
+          "number": 37,
+          "id": 7259808285,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/37",
+          "title": "Bloquear releases sem issue de versão e evidências aprovadas"
+        },
+        {
+          "key": "GOV-03",
+          "version": "0.1.2",
+          "number": 38,
+          "id": 7259808454,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/38",
+          "title": "Implementar infraestrutura de testes e registro de validação física"
+        }
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "title": "Executor Android e primeiro Linux interativo",
+      "depends": [
+        "0.1.2"
+      ],
+      "existing": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "scope": "required",
+      "issue": 24,
+      "issue_id": 7259800282,
+      "children": [
+        {
+          "number": 2,
+          "id": 7253965520,
+          "key": "EXISTING-2",
+          "title": "V1-02 — Selecionar executor WebAssembly por prova de compatibilidade"
+        },
+        {
+          "number": 3,
+          "id": 7253965728,
+          "key": "EXISTING-3",
+          "title": "V1-03 — Adaptar serviços do sistema e inicializar o kernel"
+        },
+        {
+          "number": 4,
+          "id": 7253965918,
+          "key": "EXISTING-4",
+          "title": "V1-04 — Conectar terminal Android ao shell Linux real"
+        },
+        {
+          "number": 6,
+          "id": 7253966355,
+          "key": "EXISTING-6",
+          "title": "V1-06 — Validar ciclo de vida e entregar a primeira versão funcional ARM64"
+        },
+        {
+          "key": "CORE-01",
+          "version": "0.2.0",
+          "number": 39,
+          "id": 7259808673,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/39",
+          "title": "Validar ABI Linux e processos no kernel real"
+        },
+        {
+          "key": "CORE-02",
+          "version": "0.2.0",
+          "number": 40,
+          "id": 7259808840,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/40",
+          "title": "Implementar controle Android de boot e ciclo de vida"
+        }
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "title": "Distribuições, discos e arquivos persistentes",
+      "depends": [
+        "0.2.0"
+      ],
+      "existing": [
+        5
+      ],
+      "scope": "required",
+      "issue": 25,
+      "issue_id": 7259800443,
+      "children": [
+        {
+          "number": 5,
+          "id": 7253966131,
+          "key": "EXISTING-5",
+          "title": "V1-05 — Integrar armazenamento persistente do Linux convidado"
+        },
+        {
+          "key": "FS-01",
+          "version": "0.3.0",
+          "number": 41,
+          "id": 7259809003,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/41",
+          "title": "Gerenciar imagens Alpine, Debian, base BusyBox e distros próprias"
+        },
+        {
+          "key": "FS-02",
+          "version": "0.3.0",
+          "number": 42,
+          "id": 7259809214,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/42",
+          "title": "Portar discos locais/HTTP, até 16 discos e arquivos do host"
+        },
+        {
+          "key": "FS-03",
+          "version": "0.3.0",
+          "number": 43,
+          "id": 7259809397,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/43",
+          "title": "Entregar backup, restauração, modo seguro e migrações de disco"
+        }
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "title": "Rede, tailnet e comunicação host–guest",
+      "depends": [
+        "0.3.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 26,
+      "issue_id": 7259800643,
+      "children": [
+        {
+          "key": "NET-01",
+          "version": "0.4.0",
+          "number": 44,
+          "id": 7259809585,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/44",
+          "title": "Portar rede direta e Wisp com políticas explícitas"
+        },
+        {
+          "key": "NET-02",
+          "version": "0.4.0",
+          "number": 45,
+          "id": 7259809792,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/45",
+          "title": "Integrar Tailscale/Headscale e exit nodes no convidado"
+        },
+        {
+          "key": "IPC-01",
+          "version": "0.4.0",
+          "number": 46,
+          "id": 7259809988,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/46",
+          "title": "Portar vsock, connect/fetch e encaminhamento de portas"
+        },
+        {
+          "key": "IPC-02",
+          "version": "0.4.0",
+          "number": 47,
+          "id": 7259810143,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/47",
+          "title": "Portar memória compartilhada e comandos do host"
+        }
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "title": "Desktop, janelas e interação Android",
+      "depends": [
+        "0.4.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 27,
+      "issue_id": 7259800827,
+      "children": [
+        {
+          "key": "UI-01",
+          "version": "0.5.0",
+          "number": 48,
+          "id": 7259810358,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/48",
+          "title": "Implementar framebuffer, evdev e controles Android"
+        },
+        {
+          "key": "UI-02",
+          "version": "0.5.0",
+          "number": 49,
+          "id": 7259810574,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/49",
+          "title": "Portar janelas Wayland/X11 e compositor para superfícies nativas"
+        },
+        {
+          "key": "UI-03",
+          "version": "0.5.0",
+          "number": 50,
+          "id": 7259810783,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/50",
+          "title": "Entregar desktop, múltiplos terminais e preferências completas"
+        },
+        {
+          "key": "UI-04",
+          "version": "0.5.0",
+          "number": 51,
+          "id": 7259811001,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/51",
+          "title": "Validar acessibilidade, adaptação de tela e UX de falhas"
+        }
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "title": "GPU, vídeo, áudio e câmera",
+      "depends": [
+        "0.5.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 28,
+      "issue_id": 7259800995,
+      "children": [
+        {
+          "key": "GFX-01",
+          "version": "0.6.0",
+          "number": 52,
+          "id": 7259811160,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/52",
+          "title": "Portar virgl/GL/GLES e virtio-gpu para Android"
+        },
+        {
+          "key": "GFX-02",
+          "version": "0.6.0",
+          "number": 53,
+          "id": 7259811596,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/53",
+          "title": "Portar Vulkan convidado e tradução/apresentação de shaders"
+        },
+        {
+          "key": "MEDIA-01",
+          "version": "0.6.0",
+          "number": 54,
+          "id": 7259811777,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/54",
+          "title": "Portar VA-API de vídeo e codecs do host"
+        },
+        {
+          "key": "MEDIA-02",
+          "version": "0.6.0",
+          "number": 55,
+          "id": 7259812008,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/55",
+          "title": "Portar reprodução ALSA e captura de microfone"
+        },
+        {
+          "key": "MEDIA-03",
+          "version": "0.6.0",
+          "number": 56,
+          "id": 7259812184,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/56",
+          "title": "Portar câmera V4L2 e codificação disponível"
+        }
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "title": "Serial, Bluetooth e USB",
+      "depends": [
+        "0.6.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 29,
+      "issue_id": 7259801233,
+      "children": [
+        {
+          "key": "DEV-01",
+          "version": "0.7.0",
+          "number": 57,
+          "id": 7259812359,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/57",
+          "title": "Portar serial com controle de sinais e interface nativa"
+        },
+        {
+          "key": "DEV-02",
+          "version": "0.7.0",
+          "number": 58,
+          "id": 7259812537,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/58",
+          "title": "Portar Bluetooth LE/BlueZ e controle HCI compatível"
+        },
+        {
+          "key": "DEV-03",
+          "version": "0.7.0",
+          "number": 59,
+          "id": 7259812774,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/59",
+          "title": "Portar USB convidado e adicionar controles de conexão"
+        }
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "title": "SMP, snapshots, memória e diagnóstico",
+      "depends": [
+        "0.7.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 30,
+      "issue_id": 7259801379,
+      "children": [
+        {
+          "key": "VM-01",
+          "version": "0.8.0",
+          "number": 60,
+          "id": 7259812946,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/60",
+          "title": "Portar worker, SMP e múltiplas máquinas isoladas"
+        },
+        {
+          "key": "VM-02",
+          "version": "0.8.0",
+          "number": 61,
+          "id": 7259813122,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/61",
+          "title": "Implementar snapshots consistentes, fork de discos e sessões destacáveis"
+        },
+        {
+          "key": "VM-03",
+          "version": "0.8.0",
+          "number": 62,
+          "id": 7259813375,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/62",
+          "title": "Portar opções de memória, swap e cache de código"
+        },
+        {
+          "key": "VM-04",
+          "version": "0.8.0",
+          "number": 63,
+          "id": 7259813542,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/63",
+          "title": "Validar kwemu/JIT, estatísticas e profiler"
+        }
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "title": "SDK, automação, catálogo e compatibilidade Linux",
+      "depends": [
+        "0.8.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 31,
+      "issue_id": 7259801607,
+      "children": [
+        {
+          "key": "API-01",
+          "version": "0.9.0",
+          "number": 64,
+          "id": 7259813765,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/64",
+          "title": "Entregar SDK Rust/JNI e contratos equivalentes ao SDK original"
+        },
+        {
+          "key": "API-02",
+          "version": "0.9.0",
+          "number": 65,
+          "id": 7259813931,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/65",
+          "title": "Entregar automação e equivalentes CLI para Android"
+        },
+        {
+          "key": "APPS-01",
+          "version": "0.9.0",
+          "number": 66,
+          "id": 7259814131,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/66",
+          "title": "Portar catálogo, instalação sob demanda e runtimes convidados"
+        },
+        {
+          "key": "ABI-01",
+          "version": "0.9.0",
+          "number": 67,
+          "id": 7259814358,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/67",
+          "title": "Validar binários de outras arquiteturas e sistema Linux avançado"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "title": "Paridade integral da baseline e qualificação final",
+      "depends": [
+        "0.9.0"
+      ],
+      "existing": [],
+      "scope": "required",
+      "issue": 32,
+      "issue_id": 7259801796,
+      "children": [
+        {
+          "key": "QUAL-01",
+          "version": "1.0.0",
+          "number": 68,
+          "id": 7259814541,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/68",
+          "title": "Executar regressão completa de paridade e migrações"
+        },
+        {
+          "key": "QUAL-02",
+          "version": "1.0.0",
+          "number": 69,
+          "id": 7259814717,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/69",
+          "title": "Qualificar no Moto G15 e perfis Android/ABI/GPU aprovados"
+        },
+        {
+          "key": "QUAL-03",
+          "version": "1.0.0",
+          "number": 70,
+          "id": 7259814925,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/70",
+          "title": "Auditar distribuição, segurança, licenças e documentação do usuário"
+        },
+        {
+          "key": "QUAL-04",
+          "version": "1.0.0",
+          "number": 71,
+          "id": 7259815102,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/71",
+          "title": "Validar gate final e emitir APK estável com rastreabilidade integral"
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "title": "Melhorias de limitações comprovadas",
+      "depends": [
+        "1.0.0"
+      ],
+      "existing": [],
+      "scope": "conditional",
+      "issue": 33,
+      "issue_id": 7259801973,
+      "children": [
+        {
+          "key": "IMP-01",
+          "version": "1.1.0",
+          "number": 72,
+          "id": 7259815279,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/72",
+          "title": "Investigar e melhorar limites de rede do upstream"
+        },
+        {
+          "key": "IMP-02",
+          "version": "1.1.0",
+          "number": 73,
+          "id": 7259815494,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/73",
+          "title": "Reduzir retenção de RAM e picos de exportação/cache"
+        },
+        {
+          "key": "IMP-03",
+          "version": "1.1.0",
+          "number": 74,
+          "id": 7259815682,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/74",
+          "title": "Reduzir bloqueios por syscalls longas e latência de IPC/9p"
+        },
+        {
+          "key": "IMP-04",
+          "version": "1.1.0",
+          "number": 75,
+          "id": 7259815863,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/75",
+          "title": "Melhorar recuperação de traps e depuração disponível"
+        },
+        {
+          "key": "IMP-05",
+          "version": "1.1.0",
+          "number": 76,
+          "id": 7259816093,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/76",
+          "title": "Investigar desempenho de startup e fallbacks do emulador"
+        }
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "title": "Protótipos encontrados no upstream",
+      "depends": [
+        "1.0.0"
+      ],
+      "existing": [],
+      "scope": "conditional",
+      "issue": 34,
+      "issue_id": 7259802143,
+      "children": [
+        {
+          "key": "EXP-01",
+          "version": "1.2.0",
+          "number": 77,
+          "id": 7259816254,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/77",
+          "title": "Qualificar protótipo WASI de programas executados pelo host"
+        },
+        {
+          "key": "EXP-02",
+          "version": "1.2.0",
+          "number": 78,
+          "id": 7259816457,
+          "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/78",
+          "title": "Avaliar launcher FreeDOS e emulação aninhada experimental"
+        }
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "title": "Variante sem WebAssembly, condicionada à viabilidade",
+      "depends": [
+        "1.0.0"
+      ],
+      "existing": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "scope": "conditional",
+      "issue": 35,
+      "issue_id": 7259802380,
+      "children": [
+        {
+          "number": 7,
+          "id": 7253966543,
+          "key": "EXISTING-7",
+          "title": "V2-01 — Investigar execução do kernel adaptado como biblioteca nativa Android"
+        },
+        {
+          "number": 8,
+          "id": 7253966722,
+          "key": "EXISTING-8",
+          "title": "V2-02 — Portar memória, tarefas e serviços do kernel para execução nativa"
+        },
+        {
+          "number": 9,
+          "id": 7253966930,
+          "key": "EXISTING-9",
+          "title": "V2-03 — Integrar kernel e ambiente de execução como biblioteca Android sem Wasm"
+        },
+        {
+          "number": 10,
+          "id": 7253967150,
+          "key": "EXISTING-10",
+          "title": "V2-04 — Comparar a variante nativa com a versão WebAssembly e decidir migração"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "key": "GOV-01",
+      "version": "0.1.2",
+      "title": "Congelar baseline e matriz completa de paridade",
+      "features": [
+        "Commit e licenças do upstream",
+        "Diferenças entre módulo 8c60aa6 e baseline 0dbb368",
+        "Catálogo e classificação released/experimental",
+        "Perfis Android e equivalentes de APIs web"
+      ],
+      "tests": [
+        "Cada recurso tem issue, teste, destino Android e estado inicial",
+        "Nenhum recurso sem vínculo na matriz",
+        "Diferenças de versão avaliadas antes de trocar kernel ou SDK"
+      ],
+      "depends": [],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 36,
+      "id": 7259807992,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/36"
+    },
+    {
+      "key": "GOV-02",
+      "version": "0.1.2",
+      "title": "Bloquear releases sem issue de versão e evidências aprovadas",
+      "features": [
+        "Issue raiz por versão",
+        "Contrato de validação",
+        "SemVer e versionCode",
+        "APK assinado, proveniência e hashes",
+        "Revalidação antes da publicação"
+      ],
+      "tests": [
+        "Release sem issue falha",
+        "Issue filha aberta, não validada ou sem teste físico obrigatório bloqueia",
+        "Evidência de outro commit/APK é recusada",
+        "Versão repetida e troca de chave não autorizada são recusadas",
+        "Release válida referencia todas as issues e só fecha a raiz após publicar"
+      ],
+      "depends": [
+        "GOV-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 37,
+      "id": 7259808285,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/37"
+    },
+    {
+      "key": "GOV-03",
+      "version": "0.1.2",
+      "title": "Implementar infraestrutura de testes e registro de validação física",
+      "features": [
+        "Testes unitários, integração e E2E",
+        "Matriz de API/ABI/GPU",
+        "Fixtures autorizadas",
+        "Logs sem secrets",
+        "Testes de regressão e falhas injetadas"
+      ],
+      "tests": [
+        "Runner e aparelho de referência registram commit, versão, ambiente e resultados",
+        "Skip, flaky e teste não executado impedem aprovação do requisito",
+        "Relatórios e arquivos necessários são preservados além da expiração dos artefatos temporários"
+      ],
+      "depends": [
+        "GOV-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 38,
+      "id": 7259808454,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/38"
+    },
+    {
+      "key": "CORE-01",
+      "version": "0.2.0",
+      "title": "Validar ABI Linux e processos no kernel real",
+      "features": [
+        "fork/exec/wait",
+        "mmap e copy-on-write",
+        "Threads e sinais",
+        "/proc, epoll, namespaces e cgroups",
+        "userfaultfd, fanotify e TUN convidados"
+      ],
+      "tests": [
+        "Processos pai/filho preservam resultados e códigos de saída",
+        "Memória privada e compartilhada têm o comportamento esperado",
+        "Sinais, epoll e limites de recursos funcionam sob carga",
+        "Reutilizar testes upstream compatíveis e documentar os não executados"
+      ],
+      "depends": [
+        "#3"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 39,
+      "id": 7259808673,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/39"
+    },
+    {
+      "key": "CORE-02",
+      "version": "0.2.0",
+      "title": "Implementar controle Android de boot e ciclo de vida",
+      "features": [
+        "Cancelar boot",
+        "Parada imediata versus poweroff",
+        "Erros BootError/trap/panic e códigos de saída",
+        "Thread separada da UI",
+        "Rotação, foreground e processo morto"
+      ],
+      "tests": [
+        "Rotação e recriação não duplicam kernel",
+        "Cancelamento interrompe downloads, compilação e boot sem recursos órfãos",
+        "Poweroff sincroniza; stop informa risco de dados não persistidos",
+        "Revogação de permissão, suspensão e encerramento do Android não corrompem estado confirmado"
+      ],
+      "depends": [
+        "#3"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 40,
+      "id": 7259808840,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/40"
+    },
+    {
+      "key": "FS-01",
+      "version": "0.3.0",
+      "title": "Gerenciar imagens Alpine, Debian, base BusyBox e distros próprias",
+      "features": [
+        "Download com tamanho/hash",
+        "Cache, progresso e retomada",
+        "Base sem distribuição",
+        "Alpine e Debian",
+        "Imagem erofs/ext4 personalizada",
+        "Overlay separado por distribuição"
+      ],
+      "tests": [
+        "Boot offline após download validado",
+        "Imagem truncada ou alterada é recusada",
+        "apt/apk funcionam e estados de distros não se misturam",
+        "Cancelar download não deixa imagem válida falsa",
+        "Contrato kwroot/init e identidade da distro são verificados"
+      ],
+      "depends": [
+        "#5"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 41,
+      "id": 7259809003,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/41"
+    },
+    {
+      "key": "FS-02",
+      "version": "0.3.0",
+      "title": "Portar discos locais/HTTP, até 16 discos e arquivos do host",
+      "features": [
+        "ext4/overlayfs/tmpfs/loop/FUSE",
+        "Discos HTTP Range e copy-on-write",
+        "Limite de 16 discos",
+        "9p, MemoryFs e arquivos calculados",
+        "SAF Android e montagens somente leitura"
+      ],
+      "tests": [
+        "Leitura/escrita, renomear, seek e erros coincidem com o contrato",
+        "17º disco é recusado",
+        "HTTP sem Range e disco cheio geram erros explícitos",
+        "Guest não escapa da árvore autorizada nem escreve em montagem read-only",
+        "Alteração host–guest respeita cache documentado"
+      ],
+      "depends": [
+        "FS-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 42,
+      "id": 7259809214,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/42"
+    },
+    {
+      "key": "FS-03",
+      "version": "0.3.0",
+      "title": "Entregar backup, restauração, modo seguro e migrações de disco",
+      "features": [
+        "Exportar/importar dados",
+        "Criar e migrar formato de disco",
+        "Reset com confirmação",
+        "Modo seguro e recuperação",
+        "Sync e erros EIO"
+      ],
+      "tests": [
+        "Backup restaurado preserva conteúdo e permissões convidados",
+        "Falha/cancelamento/armazenamento cheio preserva último estado confirmado",
+        "Atualização do APK preserva dados e chave",
+        "Importação/exportação grande usa memória limitada e verifica integridade"
+      ],
+      "depends": [
+        "FS-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 43,
+      "id": 7259809397,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/43"
+    },
+    {
+      "key": "NET-01",
+      "version": "0.4.0",
+      "title": "Portar rede direta e Wisp com políticas explícitas",
+      "features": [
+        "TCP, DHCP e DNS",
+        "Backend direto e Wisp configurável",
+        "UDP onde backend permite",
+        "hostLoopback",
+        "Rede desligada",
+        "fetchRoutes e policyBackend"
+      ],
+      "tests": [
+        "TCP, DNS válido/inválido, TLS de bibliotecas estabelecidas e timeout são exercitados",
+        "Política de destino não é burlada por redirecionamento de endereço",
+        "Modo sem rede não abre conexões",
+        "Wisp indisponível não provoca fallback oculto",
+        "Registrar half-close e limitações próprias do backend"
+      ],
+      "depends": [
+        "FS-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 44,
+      "id": 7259809585,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/44"
+    },
+    {
+      "key": "NET-02",
+      "version": "0.4.0",
+      "title": "Integrar Tailscale/Headscale e exit nodes no convidado",
+      "features": [
+        "Login interativo e auth key",
+        "Identidade persistente",
+        "MagicDNS e endereço 100.x",
+        "DERP, subnet routes e exit node",
+        "Configuração por UI e API"
+      ],
+      "tests": [
+        "Dois peers autorizados trocam dados e alcançam servidor convidado",
+        "Exit node indisponível bloqueia tráfego sem vazá-lo ao backend",
+        "Identidade não aparece em logs/backups abertos",
+        "Reconexão e remoção de identidade são testadas",
+        "Não substituir VPN/Tailscale/NextDNS do aparelho silenciosamente"
+      ],
+      "depends": [
+        "NET-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 45,
+      "id": 7259809792,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/45"
+    },
+    {
+      "key": "IPC-01",
+      "version": "0.4.0",
+      "title": "Portar vsock, connect/fetch e encaminhamento de portas",
+      "features": [
+        "AF_VSOCK listen/connect",
+        "Fluxos com backpressure e half-close",
+        "HTTP/1.1 no convidado",
+        "Forward limitado a loopback por padrão",
+        "Erros e encerramento"
+      ],
+      "tests": [
+        "Servidor convidado responde sem rede externa",
+        "Transferência binária e EOF preservam bytes",
+        "Recusa, timeout, cancelamento e múltiplos clientes são verificados",
+        "Nenhuma porta é exposta à LAN sem configuração explícita"
+      ],
+      "depends": [
+        "#3"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 46,
+      "id": 7259809988,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/46"
+    },
+    {
+      "key": "IPC-02",
+      "version": "0.4.0",
+      "title": "Portar memória compartilhada e comandos do host",
+      "features": [
+        "kwshm, memfd e openId",
+        "Views zero-copy e validade de vida",
+        "Comandos host com args/env/cwd/stdio/signal",
+        "Registrar/remover comandos"
+      ],
+      "tests": [
+        "Memória não é acessada após retomada, realocação ou parada invalidar view",
+        "Backpressure e stdin binário não perdem bytes",
+        "Kill cancela comando e não deixa callback órfão",
+        "API não concede execução arbitrária no Android por padrão"
+      ],
+      "depends": [
+        "IPC-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 47,
+      "id": 7259810143,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/47"
+    },
+    {
+      "key": "UI-01",
+      "version": "0.5.0",
+      "title": "Implementar framebuffer, evdev e controles Android",
+      "features": [
+        "RGBA/framebuffer",
+        "Esperar frame novo",
+        "Teclado, mouse, roda, tablet e toque",
+        "IME, clipboard e atalhos",
+        "Redimensionamento e hotplug"
+      ],
+      "tests": [
+        "Frames e coordenadas correspondem à resolução/rotação",
+        "Toque e teclado externo produzem eventos corretos",
+        "Separar console e evdev conforme dispositivo aberto",
+        "Foco, teclas presas e clipboard não vazam entre sessões"
+      ],
+      "depends": [
+        "#4"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 48,
+      "id": 7259810358,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/48"
+    },
+    {
+      "key": "UI-02",
+      "version": "0.5.0",
+      "title": "Portar janelas Wayland/X11 e compositor para superfícies nativas",
+      "features": [
+        "wland e compositor",
+        "Janelas independentes, foco e resize",
+        "X11 e Wayland",
+        "Apresentação de pixels sem WebView",
+        "Integração futura GL/Vulkan"
+      ],
+      "tests": [
+        "Duas aplicações abrem e recebem foco independentemente",
+        "Redimensionamento, fechar e reabrir não deixam superfícies órfãs",
+        "Cliente X11 e Wayland são exercitados",
+        "Limites de cópia/latência são medidos e documentados"
+      ],
+      "depends": [
+        "UI-01",
+        "IPC-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 49,
+      "id": 7259810574,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/49"
+    },
+    {
+      "key": "UI-03",
+      "version": "0.5.0",
+      "title": "Entregar desktop, múltiplos terminais e preferências completas",
+      "features": [
+        "Launcher, dock e troca de janelas",
+        "Até nove abas de terminal, sessões separadas e atalhos equivalentes",
+        "Memória/CPU/rede/JIT/disco/GL/initrd/cmdline configuráveis",
+        "Tema, wallpaper, export/reset e diagnósticos"
+      ],
+      "tests": [
+        "Cada opção equivalente aos parâmetros web/CLI produz o comportamento documentado",
+        "Configuração inválida é recusada antes de boot",
+        "Abas mantêm PTYs independentes e restauram foco",
+        "Wallpaper local permite uso offline e evita tráfego inesperado"
+      ],
+      "depends": [
+        "UI-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "medium",
+      "number": 50,
+      "id": 7259810783,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/50"
+    },
+    {
+      "key": "UI-04",
+      "version": "0.5.0",
+      "title": "Validar acessibilidade, adaptação de tela e UX de falhas",
+      "features": [
+        "TalkBack, escala de fontes e contraste",
+        "Retrato/paisagem e teclado virtual",
+        "Permissões em contexto",
+        "Mensagens de limite e recuperação"
+      ],
+      "tests": [
+        "Fluxos principais funcionam com leitor de tela",
+        "Teclado não encobre ações essenciais",
+        "Negação/revogação de permissão tem caminho de recuperação",
+        "Validar no Moto G15 e no perfil de referência definido"
+      ],
+      "depends": [
+        "UI-03"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "medium",
+      "number": 51,
+      "id": 7259811001,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/51"
+    },
+    {
+      "key": "GFX-01",
+      "version": "0.6.0",
+      "title": "Portar virgl/GL/GLES e virtio-gpu para Android",
+      "features": [
+        "GL 2.1 e GLES 3.0 da baseline",
+        "Mesa virpipe e virtio_gpu",
+        "Render node, KMS e hotplug",
+        "Carregamento tardio/eager e estado do renderer"
+      ],
+      "tests": [
+        "eglinfo e amostras KMS/X11/headless têm resultado esperado",
+        "Identificar GPU real versus software e medir frames",
+        "Fallback sem GL é explícito",
+        "Contexto perdido e resize não corrompem o convidado"
+      ],
+      "depends": [
+        "UI-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 52,
+      "id": 7259811160,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/52"
+    },
+    {
+      "key": "GFX-02",
+      "version": "0.6.0",
+      "title": "Portar Vulkan convidado e tradução/apresentação de shaders",
+      "features": [
+        "ICD kwvk e capacidades da baseline",
+        "SPIR-V e tradução do host",
+        "Wayland, X11 e headless",
+        "Carga sob demanda e diagnóstico"
+      ],
+      "tests": [
+        "vulkaninfo, vkcube/vkmark e app de referência executam no perfil suportado",
+        "Capacidades anunciadas correspondem às disponíveis",
+        "Shader inválido, perda de dispositivo e falta de suporte têm erro/fallback controlado"
+      ],
+      "depends": [
+        "GFX-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 53,
+      "id": 7259811596,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/53"
+    },
+    {
+      "key": "MEDIA-01",
+      "version": "0.6.0",
+      "title": "Portar VA-API de vídeo e codecs do host",
+      "features": [
+        "Decode VP9/H.264/AV1/HEVC conforme capacidade",
+        "Encode VP9 quando disponível",
+        "NV12 e caminho dmabuf/GPU",
+        "Perfis e aceleração declarados"
+      ],
+      "tests": [
+        "Usar arquivos de teste autorizados e verificar frames, timestamps e seek",
+        "vainfo lista apenas perfis comprovados",
+        "Testar software/hardware, erro de stream e perda de superfície",
+        "Não confundir equivalência funcional com cópia literal de WebCodecs"
+      ],
+      "depends": [
+        "GFX-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 54,
+      "id": 7259811777,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/54"
+    },
+    {
+      "key": "MEDIA-02",
+      "version": "0.6.0",
+      "title": "Portar reprodução ALSA e captura de microfone",
+      "features": [
+        "ALSA e /dev/dsp",
+        "PCM, formatos, volume/mute e buffering",
+        "Captura mono e estado de permissão",
+        "Liberar dispositivos ao parar"
+      ],
+      "tests": [
+        "Fixtures de áudio autorizadas preservam formato, canais e continuidade",
+        "Mute e buffer não reproduzem conteúdo inesperado",
+        "Microfone só é solicitado ao uso e encerra na revogação/parada",
+        "Testar interrupções, latência e reconexão sem gerar música de teste"
+      ],
+      "depends": [
+        "UI-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 55,
+      "id": 7259812008,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/55"
+    },
+    {
+      "key": "MEDIA-03",
+      "version": "0.6.0",
+      "title": "Portar câmera V4L2 e codificação disponível",
+      "features": [
+        "I420/NV12/YUYV",
+        "Até 1280x720/30 fps conforme perfil",
+        "H.264 quando disponível",
+        "Padrão visual/quadros pretos e captura real"
+      ],
+      "tests": [
+        "v4l2-ctl e cliente de referência recebem formato e timestamps corretos",
+        "Permissão somente ao streaming e liberação ao encerrar",
+        "Trocar câmera, negar permissão e revogar durante uso são exercitados",
+        "Desempenho é medido no aparelho, não presumido"
+      ],
+      "depends": [
+        "MEDIA-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 56,
+      "id": 7259812184,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/56"
+    },
+    {
+      "key": "DEV-01",
+      "version": "0.7.0",
+      "title": "Portar serial com controle de sinais e interface nativa",
+      "features": [
+        "Até quatro portas ttyACM",
+        "Baud, DTR/RTS/break e ordem das escritas",
+        "Backend loopback e backend autorizado Android",
+        "Conectar/desconectar pela UI"
+      ],
+      "tests": [
+        "Loopback valida bytes e sinais sem hardware",
+        "Desconexão provoca hangup correto",
+        "esptool/arduino-cli/MicroPython têm teste quando houver hardware autorizado",
+        "Teste físico pendente não é substituído pelo loopback"
+      ],
+      "depends": [
+        "IPC-01",
+        "UI-03"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 57,
+      "id": 7259812359,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/57"
+    },
+    {
+      "key": "DEV-02",
+      "version": "0.7.0",
+      "title": "Portar Bluetooth LE/BlueZ e controle HCI compatível",
+      "features": [
+        "VirtualLeController e proxy GATT",
+        "BlueZ, bluetoothctl e clientes GATT",
+        "Pairing pelo Android",
+        "H4 quando transporte existir",
+        "Backend falso e UI de dispositivos"
+      ],
+      "tests": [
+        "Central simulada cobre scan/connect/read/write/notify e erros",
+        "Permissões, reconexão e troca de controlador são testadas",
+        "Validar dispositivo BLE real autorizado no perfil físico",
+        "Limites de BR/EDR, advertising e L2CAP não são anunciados como suporte inexistente"
+      ],
+      "depends": [
+        "DEV-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 58,
+      "id": 7259812537,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/58"
+    },
+    {
+      "key": "DEV-03",
+      "version": "0.7.0",
+      "title": "Portar USB convidado e adicionar controles de conexão",
+      "features": [
+        "Root hub e URBs control/bulk/interrupt/isochronous da baseline",
+        "Enumeração/configuração pelo Linux",
+        "Filtros de interface e UsbManager",
+        "FakeUsbBackend, unplug e UI ausente no upstream"
+      ],
+      "tests": [
+        "Simulação cobre enumeração, transferências, cancelamento e desconexão",
+        "Provar cada tipo de transferência nas APIs Android sem root antes de declarar suporte",
+        "HID/storage/áudio/vídeo restritos não são expostos silenciosamente",
+        "Sem USB físico autorizado, qualificação física fica bloqueada, não aprovada"
+      ],
+      "depends": [
+        "DEV-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 59,
+      "id": 7259812774,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/59"
+    },
+    {
+      "key": "VM-01",
+      "version": "0.8.0",
+      "title": "Portar worker, SMP e múltiplas máquinas isoladas",
+      "features": [
+        "Thread de kernel separada",
+        "UP/SMP e CPU solicitada/efetiva",
+        "Limite upstream até 16 CPUs com orçamento móvel",
+        "Múltiplos kernels e transportes por memória/mensagens"
+      ],
+      "tests": [
+        "Boot com 1 e múltiplas CPUs, fallback e motivo são verificados",
+        "Máquinas não compartilham estado indevidamente",
+        "Carga concorrente não bloqueia UI nem termina outra VM",
+        "Medir custo por CPU e respeitar capacidade do aparelho"
+      ],
+      "depends": [
+        "CORE-01",
+        "IPC-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 60,
+      "id": 7259812946,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/60"
+    },
+    {
+      "key": "VM-02",
+      "version": "0.8.0",
+      "title": "Implementar snapshots consistentes, fork de discos e sessões destacáveis",
+      "features": [
+        "snapshot/stop/commit/hold",
+        "encode/decode e páginas livres",
+        "Fingerprint, geração de disco, CPU/dispositivos",
+        "CowDisk fork e bases imutáveis",
+        "attach PTY, clocks e resets de conexão"
+      ],
+      "tests": [
+        "Falha/timeout de gravação mantém VM original executando",
+        "Snapshot incompatível é recusado com causa",
+        "Duas restaurações escrevem overlays independentes",
+        "PTY destacável sobrevive; conexões não preserváveis são resetadas",
+        "9p/URBs/pacotes em voo e GPU ativa respeitam bloqueios documentados"
+      ],
+      "depends": [
+        "VM-01",
+        "FS-03"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 61,
+      "id": 7259813122,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/61"
+    },
+    {
+      "key": "VM-03",
+      "version": "0.8.0",
+      "title": "Portar opções de memória, swap e cache de código",
+      "features": [
+        "Auto-memory e fallback",
+        "zram/zswap mutuamente exclusivos",
+        "ASLR configurável",
+        "Code cache por CPU",
+        "Tmpfs e falta de memória"
+      ],
+      "tests": [
+        "zswap exige disco e zram não é combinado sem contrato explícito",
+        "Opções inválidas são recusadas",
+        "OOM e pressão do Android preservam estado confirmado e mensagens úteis",
+        "Medir RSS/PSS e custo de cache, sem copiar números do desktop"
+      ],
+      "depends": [
+        "VM-01",
+        "FS-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 62,
+      "id": 7259813375,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/62"
+    },
+    {
+      "key": "VM-04",
+      "version": "0.8.0",
+      "title": "Validar kwemu/JIT, estatísticas e profiler",
+      "features": [
+        "Interpretador e JIT ARM64",
+        "Fallbacks FP/AdvSIMD/atômicos e recursos SIMD",
+        "Estatísticas de memória/disco/rede/dispositivos/JIT",
+        "Amostragem por instrução/tempo onde disponível"
+      ],
+      "tests": [
+        "Resultados do JIT coincidem com interpretador nos testes de conformidade upstream",
+        "Não reconstruir ou alterar algoritmos criptográficos; verificar apenas correção funcional de bibliotecas existentes",
+        "Profiler identifica gargalos com versões e condições registradas",
+        "Amostra indisponível é indicada explicitamente"
+      ],
+      "depends": [
+        "VM-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 63,
+      "id": 7259813542,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/63"
+    },
+    {
+      "key": "API-01",
+      "version": "0.9.0",
+      "title": "Entregar SDK Rust/JNI e contratos equivalentes ao SDK original",
+      "features": [
+        "createKernel, suporte e progresso",
+        "exec/spawn/attach e PTY/pipes",
+        "cwd/env/usuário/erros estruturados",
+        "Mounts, comandos, console router e eventos",
+        "Versão pública de API e exemplos"
+      ],
+      "tests": [
+        "Testes de contrato cobrem stdin/stdout/stderr binários, códigos, sinais e backpressure",
+        "ENOSYS/ENOENT/EACCES/EREMOTE e timeout não viram sucesso",
+        "Exemplos Android usam a biblioteca sem WebView",
+        "Equivalência do SDK web/Node é documentada; não prometer npm dentro do APK sem port específico"
+      ],
+      "depends": [
+        "VM-02",
+        "IPC-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 64,
+      "id": 7259813765,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/64"
+    },
+    {
+      "key": "API-02",
+      "version": "0.9.0",
+      "title": "Entregar automação e equivalentes CLI para Android",
+      "features": [
+        "Entrada programada e timeout",
+        "Códigos 0/1/2/124/253/254/255",
+        "Boot customizado, mount/forward e restore",
+        "Integração de testes e comandos autenticados"
+      ],
+      "tests": [
+        "Script reproduzível executa comando, espera e poweroff",
+        "Timeout/cancelamento retorna resultado correto",
+        "Entradas externas não autorizam comandos privilegiados do host",
+        "Todas as opções CLI têm equivalente documentado ou pendência explícita de paridade"
+      ],
+      "depends": [
+        "API-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "medium",
+      "number": 65,
+      "id": 7259813931,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/65"
+    },
+    {
+      "key": "APPS-01",
+      "version": "0.9.0",
+      "title": "Portar catálogo, instalação sob demanda e runtimes convidados",
+      "features": [
+        "Launcher e instalação de pacotes",
+        "Node/npm/Python/Bun/uv e shims",
+        "Overrides de versões e funcionamento offline",
+        "Ferramentas de IA opcionais sem custos automáticos",
+        "Wayland/X11, navegador e aplicações de referência"
+      ],
+      "tests": [
+        "Primeira execução, repetição e offline produzem resultados esperados",
+        "Instalação incompleta é recuperável",
+        "Só executar clientes de serviços pagos com autorização, usando mocks para contratos",
+        "Validar matriz de apps fixada em GOV-01, incluindo representação de software/renderers"
+      ],
+      "depends": [
+        "API-01",
+        "MEDIA-03"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 66,
+      "id": 7259814131,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/66"
+    },
+    {
+      "key": "ABI-01",
+      "version": "0.9.0",
+      "title": "Validar binários de outras arquiteturas e sistema Linux avançado",
+      "features": [
+        "box64 e qemu-user/binfmt",
+        "x86-64/i386 e demais stand-ins encontrados",
+        "Debian/Alpine e distro própria",
+        "systemd/Ubuntu e recursos de kernel usados pelos apps"
+      ],
+      "tests": [
+        "Executar fixtures autorizadas por arquitetura e comparar resultado esperado",
+        "Não declarar compatibilidade de toda aplicação por passar hello world",
+        "Testar inicialização, falha, código de saída e custo de emulação aninhada",
+        "Matriz de aplicativos/arquiteturas suportados é explícita"
+      ],
+      "depends": [
+        "APPS-01",
+        "CORE-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 67,
+      "id": 7259814358,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/67"
+    },
+    {
+      "key": "QUAL-01",
+      "version": "1.0.0",
+      "title": "Executar regressão completa de paridade e migrações",
+      "features": [
+        "Todas as features obrigatórias da baseline",
+        "Integração entre módulos",
+        "Atualizar/downgrade suportado e recuperação",
+        "Matriz de requisitos e evidências"
+      ],
+      "tests": [
+        "100% dos critérios obrigatórios e testes vinculados passam, sem skip pendente",
+        "Nenhum defeito bloqueador/crítico conhecido fica aberto",
+        "Versões antigas atualizam sem perda de dados no contrato declarado",
+        "Lista de diferenças para upstream tem decisão explícita, sem marcar bloqueio como conclusão"
+      ],
+      "depends": [
+        "ABI-01",
+        "DEV-03",
+        "VM-04"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 68,
+      "id": 7259814541,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/68"
+    },
+    {
+      "key": "QUAL-02",
+      "version": "1.0.0",
+      "title": "Qualificar no Moto G15 e perfis Android/ABI/GPU aprovados",
+      "features": [
+        "Aparelho físico de referência",
+        "Matriz de APIs planejadas e ABI ARM64",
+        "Pressão de RAM, bateria/temperatura e armazenamento",
+        "Sessões prolongadas, rede instável e permissões"
+      ],
+      "tests": [
+        "Registrar modelo, Android, GPU, commit, APK/hash e procedimentos por perfil",
+        "Aprovar limites de latência/memória/estabilidade antes da campanha final",
+        "Sem acesso ao aparelho, requisito permanece bloqueado",
+        "Hardware externo usa simulação e qualificação física separadas; ambas exigidas quando o perfil as inclui"
+      ],
+      "depends": [
+        "QUAL-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 69,
+      "id": 7259814717,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/69"
+    },
+    {
+      "key": "QUAL-03",
+      "version": "1.0.0",
+      "title": "Auditar distribuição, segurança, licenças e documentação do usuário",
+      "features": [
+        "Licenças GPL/MIT/LLVM e componentes terceiros",
+        "Fontes correspondentes e SBOM",
+        "Permissões e secrets",
+        "Guia offline, recuperação, privacidade e suporte",
+        "Assinatura/atestado e atualização"
+      ],
+      "tests": [
+        "Distribuição inclui avisos e fontes exigidas",
+        "Nenhum secret está nos artefatos/logs",
+        "Build de referência é reproduzível no nível declarado e suas fontes fixadas",
+        "Manual corresponde às funções realmente validadas",
+        "Auditoria não substitui os testes funcionais nem promete isolamento de código hostil"
+      ],
+      "depends": [
+        "QUAL-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 70,
+      "id": 7259814925,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/70"
+    },
+    {
+      "key": "QUAL-04",
+      "version": "1.0.0",
+      "title": "Validar gate final e emitir APK estável com rastreabilidade integral",
+      "features": [
+        "Issue de release v1.0.0",
+        "Evidências de cada filha",
+        "Chave permanente e APK exato testado",
+        "Release imutável em main protegida",
+        "Rollback e notas de versão"
+      ],
+      "tests": [
+        "Todas as versões obrigatórias anteriores estão validadas",
+        "Evidências pertencem ao mesmo commit/artefato de release ou equivalência demonstrada",
+        "Mudança após validação invalida a aprovação",
+        "Publicar somente após autorização e verificação final; fechar raiz depois da publicação confirmada"
+      ],
+      "depends": [
+        "QUAL-02",
+        "QUAL-03",
+        "GOV-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 71,
+      "id": 7259815102,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/71"
+    },
+    {
+      "key": "IMP-01",
+      "version": "1.1.0",
+      "title": "Investigar e melhorar limites de rede do upstream",
+      "features": [
+        "IPv6/ICMP e UDP além do backend limitado",
+        "Half-close Wisp",
+        "DNS placeholder e falhas de resolução",
+        "Transporte direto como alternativa explícita"
+      ],
+      "tests": [
+        "Reproduzir cada limitação antes de propor correção",
+        "Comparar protocolo e falhas antes/depois",
+        "Se viável, implementar com testes de conformidade e regressão",
+        "Se inviável sem mudar arquitetura/protocolo, registrar decisão e não anunciar suporte"
+      ],
+      "depends": [
+        "NET-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 72,
+      "id": 7259815279,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/72"
+    },
+    {
+      "key": "IMP-02",
+      "version": "1.1.0",
+      "title": "Reduzir retenção de RAM e picos de exportação/cache",
+      "features": [
+        "Memória guest liberada retida no host",
+        "Cache HTTP Range ilimitado",
+        "Import/export de disco inteiro em RAM",
+        "Snapshots decodificados grandes"
+      ],
+      "tests": [
+        "Medir PSS/RSS e picos no mesmo aparelho antes/depois",
+        "Implementar streaming/cache limitado quando seguro",
+        "Dados permanecem idênticos sob interrupção",
+        "Não anunciar balloon ou devolução de RAM sem implementação e medição específicas"
+      ],
+      "depends": [
+        "VM-03",
+        "FS-03"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 73,
+      "id": 7259815494,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/73"
+    },
+    {
+      "key": "IMP-03",
+      "version": "1.1.0",
+      "title": "Reduzir bloqueios por syscalls longas e latência de IPC/9p",
+      "features": [
+        "Yield atrasado por syscall longa",
+        "vsock/worker com kernel ocupado",
+        "Cache fixo de atributos de mounts",
+        "Wakeups e filas de mensagens"
+      ],
+      "tests": [
+        "Benchmark reproduzível mede latência, throughput e variabilidade",
+        "Otimização preserva ordem, cancelamento e consistência",
+        "Sem alteração de números de referência nem promessa universal",
+        "Mudança fica condicionada a benefício medido no perfil móvel"
+      ],
+      "depends": [
+        "IPC-01",
+        "FS-02",
+        "VM-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 74,
+      "id": 7259815682,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/74"
+    },
+    {
+      "key": "IMP-04",
+      "version": "1.1.0",
+      "title": "Melhorar recuperação de traps e depuração disponível",
+      "features": [
+        "Trap fatal termina sessão",
+        "Recuperação a último snapshot confirmado",
+        "Watchpoints/breakpoints limitados",
+        "Diagnóstico sem dados sensíveis"
+      ],
+      "tests": [
+        "Trap injetado não é mascarado como execução válida",
+        "Recuperação preserva somente estado comprovadamente consistente",
+        "Medir custo de alternativas de watchpoint e não prometer hardware ausente",
+        "Registrar limites irrecuperáveis"
+      ],
+      "depends": [
+        "VM-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 75,
+      "id": 7259815863,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/75"
+    },
+    {
+      "key": "IMP-05",
+      "version": "1.1.0",
+      "title": "Investigar desempenho de startup e fallbacks do emulador",
+      "features": [
+        "Código frio permanece interpretado",
+        "Fallback FP/AdvSIMD",
+        "Custo de caches e módulos JIT liberados",
+        "Budget de energia e temperatura"
+      ],
+      "tests": [
+        "Medir workloads autorizados no mesmo ambiente e com repetições",
+        "Otimizações preservam resultados do interpretador",
+        "Assembly somente para gargalo demonstrado",
+        "Não propor novos algoritmos criptográficos nem avaliar fragilidades; tratar apenas execução correta do código existente"
+      ],
+      "depends": [
+        "VM-04"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/README.md",
+      "risk": "high",
+      "number": 76,
+      "id": 7259816093,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/76"
+    },
+    {
+      "key": "EXP-01",
+      "version": "1.2.0",
+      "title": "Qualificar protótipo WASI de programas executados pelo host",
+      "features": [
+        "kwwasi e binfmt_misc",
+        "Preview 0/1, sockets herdados e threads onde existentes",
+        "Workers e memória compartilhada",
+        "Limites de clocks/sinais/cwd/snapshot do protótipo"
+      ],
+      "tests": [
+        "Separar recursos de protótipo dos entregues na imagem estável",
+        "Portar ou registrar impedimentos Android com evidência",
+        "Validar cancelamento e arquivos binários sem executar conteúdo não confiável",
+        "Não incluir em release estável sem cumprir todos os critérios do escopo aprovado"
+      ],
+      "depends": [
+        "API-01",
+        "VM-02"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/.agents/status.md",
+      "risk": "high",
+      "number": 77,
+      "id": 7259816254,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/77"
+    },
+    {
+      "key": "EXP-02",
+      "version": "1.2.0",
+      "title": "Avaliar launcher FreeDOS e emulação aninhada experimental",
+      "features": [
+        "Launcher oculto FreeDOS",
+        "QEMU i386 no convidado",
+        "Display curses e estado salvo",
+        "Limite de desempenho não validado no ARM64 upstream"
+      ],
+      "tests": [
+        "Usar imagem licenciada e autorizada",
+        "Medir tempo/consumo no aparelho e preservar critérios de UX",
+        "Somente habilitar se orçamento aprovado for atendido",
+        "Caso inviável, manter experimento identificado e não alegar feature estável concluída"
+      ],
+      "depends": [
+        "ABI-01"
+      ],
+      "source": "https://github.com/pithings/unkernel/blob/0dbb368c2a11c609a415c4dba2f379e6925e1df6/.agents/status.md",
+      "risk": "high",
+      "number": 78,
+      "id": 7259816457,
+      "url": "https://github.com/aloisiocosta-professor/unkernel-android-native/issues/78"
+    }
+  ],
+  "native_relationships_verified": true,
+  "hierarchy_verified_on": "2026-12-24"
+}
