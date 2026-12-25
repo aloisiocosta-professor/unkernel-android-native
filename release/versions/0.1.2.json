@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "version": "0.1.2",
+  "version_code": 3,
+  "release_issue": 23,
+  "channel": "prerelease",
+  "stage": "diagnostic; no Wasm executor or Linux boot",
+  "mandatory_tasks": [
+    1,
+    11,
+    20,
+    36,
+    37,
+    38
+  ],
+  "previous_release_issues": [],
+  "requirements": [
+    {
+      "id": "issue-1-criterion-01",
+      "issue": 1,
+      "level": "integration",
+      "criterion": "Testes Rust e verificações da ponte JNI passaram com logs preservados."
+    },
+    {
+      "id": "issue-1-criterion-02",
+      "issue": 1,
+      "level": "physical",
+      "criterion": "APK instala e o diagnóstico chama o Rust real em aparelho ARM64."
+    },
+    {
+      "id": "issue-1-criterion-03",
+      "issue": 1,
+      "level": "physical",
+      "criterion": "Contador continua após encerrar o processo e reabrir o aplicativo."
+    },
+    {
+      "id": "issue-1-criterion-04",
+      "issue": 1,
+      "level": "integration",
+      "criterion": "Alinhamento e empacotamento das bibliotecas atendem aos requisitos do Android usado no teste."
+    },
+    {
+      "id": "issue-11-criterion-01",
+      "issue": 11,
+      "level": "integration",
+      "criterion": "Configurar ambiente android-release restrito a main."
+    },
+    {
+      "id": "issue-11-criterion-02",
+      "issue": 11,
+      "level": "integration",
+      "criterion": "Guardar ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS e ANDROID_KEY_PASSWORD como secrets do ambiente."
+    },
+    {
+      "id": "issue-11-criterion-03",
+      "issue": 11,
+      "level": "integration",
+      "criterion": "Preservar backup privado da chave para atualizações."
+    },
+    {
+      "id": "issue-11-criterion-04",
+      "issue": 11,
+      "level": "integration",
+      "criterion": "CI, Security e CodeQL passam no commit de main."
+    },
+    {
+      "id": "issue-11-criterion-05",
+      "issue": 11,
+      "level": "integration",
+      "criterion": "Release APK gera APK assinado, SHA256SUMS, metadados e atestado de origem."
+    },
+    {
+      "id": "issue-11-criterion-06",
+      "issue": 11,
+      "level": "integration",
+      "criterion": "Candidato assinado, commit, hash e metadados prontos para publicação após validação e aprovação."
+    },
+    {
+      "id": "issue-20-criterion-01",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Adicionar CI Gate, Dependency audit, CodeQL analysis e Dependency review como checks obrigatórios de main, com fonte GitHub Actions."
+    },
+    {
+      "id": "issue-20-criterion-02",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Confirmar PR obrigatório, aprovação humana atual, conversas resolvidas e proteção aplicável a administradores."
+    },
+    {
+      "id": "issue-20-criterion-03",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Confirmar bloqueio de force push e exclusão."
+    },
+    {
+      "id": "issue-20-criterion-04",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Aplicar e verificar proteção de develop."
+    },
+    {
+      "id": "issue-20-criterion-05",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Criar ambiente android-release restrito à branch main."
+    },
+    {
+      "id": "issue-20-criterion-06",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Verificar Dependabot, dependency graph, secret scanning e push protection disponíveis para este repositório."
+    },
+    {
+      "id": "issue-20-criterion-07",
+      "issue": 20,
+      "level": "integration",
+      "criterion": "Registrar evidências reais em docs/GITHUB.md."
+    },
+    {
+      "id": "issue-36-criterion-01",
+      "issue": 36,
+      "level": "integration",
+      "criterion": "Cada recurso tem issue, teste, destino Android e estado inicial"
+    },
+    {
+      "id": "issue-36-criterion-02",
+      "issue": 36,
+      "level": "integration",
+      "criterion": "Nenhum recurso sem vínculo na matriz"
+    },
+    {
+      "id": "issue-36-criterion-03",
+      "issue": 36,
+      "level": "integration",
+      "criterion": "Diferenças de versão avaliadas antes de trocar kernel ou SDK"
+    },
+    {
+      "id": "issue-37-criterion-01",
+      "issue": 37,
+      "level": "integration",
+      "criterion": "Release sem issue falha"
+    },
+    {
+      "id": "issue-37-criterion-02",
+      "issue": 37,
+      "level": "integration",
+      "criterion": "Issue filha aberta, não validada ou sem teste físico obrigatório bloqueia"
+    },
+    {
+      "id": "issue-37-criterion-03",
+      "issue": 37,
+      "level": "integration",
+      "criterion": "Evidência de outro commit/APK é recusada"
+    },
+    {
+      "id": "issue-37-criterion-04",
+      "issue": 37,
+      "level": "integration",
+      "criterion": "Versão repetida e troca de chave não autorizada são recusadas"
+    },
+    {
+      "id": "issue-37-criterion-05",
+      "issue": 37,
+      "level": "integration",
+      "criterion": "Release válida referencia todas as issues e só fecha a raiz após publicar"
+    },
+    {
+      "id": "issue-38-criterion-01",
+      "issue": 38,
+      "level": "physical",
+      "criterion": "Runner e aparelho de referência registram commit, versão, ambiente e resultados"
+    },
+    {
+      "id": "issue-38-criterion-02",
+      "issue": 38,
+      "level": "integration",
+      "criterion": "Skip, flaky e teste não executado impedem aprovação do requisito"
+    },
+    {
+      "id": "issue-38-criterion-03",
+      "issue": 38,
+      "level": "integration",
+      "criterion": "Relatórios e arquivos necessários são preservados além da expiração dos artefatos temporários"
+    }
+  ],
+  "release_criteria": [
+    "Todas as tarefas obrigatórias da versão estão encerradas como completed com critérios e evidências satisfeitos; investigação concluída não é feature implementada.",
+    "Todos os testes exigidos e regressões anteriores passaram; teste pulado, flaky ou não executado não conta como aprovação.",
+    "Testes físicos exigidos passaram nos perfis aprovados; mock/simulação e validação física têm registros separados.",
+    "Commit, versão/ABI, APK assinado, SHA-256, ambiente e relatórios estão registrados.",
+    "APK candidato exato recebeu aprovação explícita; mudanças ou reconstrução invalidam a aprovação anterior.",
+    "Publicação do mesmo APK em main protegida foi verificada, com notas, licenças/fontes e rollback; só então fechar esta issue."
+  ]
+}

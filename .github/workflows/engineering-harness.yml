@@ -1,0 +1,41 @@
+name: Engineering harness
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: harness-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Harness and dependency graph
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          persist-credentials: false
+      - name: Run bounded verification loop
+        run: |
+          python3 -m scripts.harness.run --commit "$SOURCE_COMMIT" --attempts 2 \
+            --output "$RUNNER_TEMP/harness-$GITHUB_RUN_ATTEMPT"
+      - name: Attach run summary
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/harness-$GITHUB_RUN_ATTEMPT/report.md"; then
+            cat "$RUNNER_TEMP/harness-$GITHUB_RUN_ATTEMPT/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engineering-harness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/harness-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 90
