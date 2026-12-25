@@ -19,8 +19,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Install audited version of cargo-audit
-        run: cargo install cargo-audit --version 0.21.2 --locked
+      - name: Install compatible cargo-audit
+        run: |
+          rustup toolchain install 1.88.0 --profile minimal
+          cargo +1.88.0 install cargo-audit --version 0.23.0 --locked
       - run: cargo audit --file native/Cargo.lock --deny warnings
       - name: Reject unpinned Actions and unsafe triggers
         run: python3 scripts/check-config.py

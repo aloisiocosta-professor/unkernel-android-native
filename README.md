@@ -3,8 +3,9 @@
 Base de aplicativo Android com interface nativa, núcleo Rust e ponte JNI mínima
 em C. Destino: `arm64-v8a`, incluindo o Moto G15. Sem WebView.
 
-**Estado: código inicial, ainda sem compilação Android validada. Não inicializa
-Linux, não executa WebAssembly e não contém terminal nem imagem Alpine.**
+**Estado: APK ARM64 de diagnóstico compilado e verificado no CI do PR #19,
+ainda sem teste em aparelho. Não inicializa Linux, não executa WebAssembly e
+não contém terminal nem imagem Alpine.**
 
 Repositório: https://github.com/aloisiocosta-professor/unkernel-android-native
 
@@ -49,7 +50,7 @@ Execute `bash scripts/build-android.sh`. O script verifica requisitos; não
 instala componentes. Gradle/Cargo podem resolver componentes de build e
 dependências pela rede; o núcleo Rust não tem dependências externas.
 
-Resultado esperado, ainda não produzido nesta entrega:
+Saída do build local; um APK debug já foi produzido no GitHub Actions do PR #19:
 `app/build/outputs/apk/debug/app-debug.apk`.
 
 O APK de debug é assinado com chave de desenvolvimento. A entrega não inclui
@@ -81,3 +82,10 @@ Ao integrar o projeto original, conservar avisos e cumprir as licenças de cada
 componente. Não presumir que o kernel Linux é MIT.
 
 Projeto independente, sem afiliação declarada aos autores do unkernel.
+
+## Melhoria contínua
+
+`AGENTS.md` orienta correções por evidência e revisão humana.
+`docs/LEARNING.md` registra as lições confirmadas. O workflow `Pipeline feedback`
+prepara issues de falhas automaticamente depois de integrado à branch padrão;
+não gera correções nem faz merge.
