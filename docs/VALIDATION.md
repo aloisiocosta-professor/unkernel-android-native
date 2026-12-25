@@ -64,3 +64,7 @@ Commit: `930c05bdbbaa95cf700b009ed453fd223cf3dd5c`.
 O APK é um artefato do PR, não uma release publicada a partir de main. Os
 resultados desse commit não devem ser atribuídos a commits posteriores sem
 conferir suas próprias execuções.
+
+
+## Fundação v0.1.2
+A prova do executor usa agora a fundação do PR #81, com candidato/evidência/publicação separados. Consulte RELEASE_AUTOMATION.md e os checks do commit integrado. As evidências M1 anteriores são históricas; a prova não incorpora runtime ao APK nem comprova boot Linux.

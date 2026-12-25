@@ -1,0 +1,25 @@
+name: Release gate CodeQL
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  python:
+    name: CodeQL Python release gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@107d1bed955603d0450c957e04541fd3660ec063
+        with:
+          languages: python
+          build-mode: none
+      - uses: github/codeql-action/analyze@107d1bed955603d0450c957e04541fd3660ec063
+        with:
+          category: /language:python-release-gate

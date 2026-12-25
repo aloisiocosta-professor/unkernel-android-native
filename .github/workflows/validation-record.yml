@@ -1,0 +1,45 @@
+name: Collect APK validation evidence
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Reviewed version without v'
+        required: true
+        type: string
+      candidate_run:
+        description: 'Completed candidate workflow run ID'
+        required: true
+        type: string
+      record:
+        description: 'JSON test record, no secrets or personal identifiers, <=60000 bytes'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  attestations: read
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/verify-apk
+      - name: Check exact-candidate record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          VALIDATION_RECORD: ${{ inputs.record }}
+        run: |
+          python3 -m scripts.release.cli collect --version "$VERSION" \
+            --candidate-run "$CANDIDATE_RUN" --output "$RUNNER_TEMP/validation"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: validation-record-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/validation/record/evidence.json
+          if-no-files-found: error
+          retention-days: 90

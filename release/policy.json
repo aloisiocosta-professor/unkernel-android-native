@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "repository": "aloisiocosta-professor/unkernel-android-native",
+  "application_id": "dev.unkernel.nativeapp",
+  "certificate_sha256": null,
+  "approvers": [
+    "aloisiocosta-professor"
+  ],
+  "environment": "android-release",
+  "required_checks": [
+    "CI Gate",
+    "Dependency audit",
+    "CodeQL analysis",
+    "Dependency review",
+    "Harness and dependency graph",
+    "CodeQL Python release gate"
+  ]
+}
