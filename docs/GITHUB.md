@@ -4,47 +4,93 @@ Repositório público: https://github.com/aloisiocosta-professor/unkernel-androi
 
 Project: https://github.com/users/aloisiocosta-professor/projects/9
 
-## Fluxo de trabalho
+## Fluxo individual autorizado
 
-Branches `feature/*`, `fix/*` e `chore/*` entregam alterações por pull request.
-`develop` integra desenvolvimento; `main` recebe somente mudanças revisadas e
-validadas. Não habilitar auto-merge sem autorização do responsável. Requerer
-revisão humana e verificações em main; sem colaborador adicional, o próprio
-autor não consegue aprovar seu PR. Nesse caso, manter o PR aberto para revisão.
+Alterações entram por PR. Develop integra desenvolvimento; main recebe mudanças
+validadas por branches fix/ ou release/. O proprietário autorizou integração
+automática após checks, sem aprovação humana obrigatória e sem aprovação do
+último push por outra pessoa. Não criar reviews artificiais para cumprir a regra.
+
+Em 25/12/2026, main e develop foram verificadas com PR obrigatório, branch
+atualizada, conversas resolvidas, oito checks do GitHub Actions e aplicação das
+regras também a administradores. Force push e exclusão estão bloqueados.
+Nenhuma dessas exigências é desativada pelo workflow de merge.
+
+Checks obrigatórios nas duas branches:
+
+- CI Gate
+- Dependency audit
+- CodeQL analysis
+- Dependency review
+- Harness and dependency graph
+- CodeQL Python release gate
+- CodeQL JavaScript automation
+- Solo integration regression tests
+
+O workflow Solo PR integration considera somente PRs elegíveis do proprietário,
+confere origem, ancestralidade, proteção, SHA e os checks mais recentes. Não
+integra Dependabot ou forks automaticamente. Mudanças de núcleo/probe também
+exigem a prova de inventário/JSPI. Consulte [SOLO_AUTOMATION.md](SOLO_AUTOMATION.md).
 
 ## Pipelines implementados
 
 | Workflow | Finalidade |
 |---|---|
-| CI | Testes Rust, Clippy, testes JNI, APK ARM64 debug, verificação de assinatura/ZIP e actionlint |
-| Security | Auditoria RustSec de dependências e verificação das configurações |
+| CI | Rust, Clippy, JNI, APK ARM64 debug, assinatura/ZIP, actionlint e regressões |
+| Security | Auditoria RustSec de dependências e configuração |
 | Dependency review | Bloquear novas dependências com vulnerabilidades altas/críticas em PR |
 | CodeQL | Analisar C e Kotlin/Java com build manual; não cobre Rust |
-| Release APK | Reexecutar CI, Security e CodeQL; assinar APK; atestar origem; publicar prerelease |
+| Engineering harness | Executar loop limitado e validar grafo/evidências |
+| Release gate CodeQL | Analisar o gate Python |
+| Automation CodeQL | Analisar a automação JavaScript |
+| Solo integration tests | Verificar regressões do merge e despacho posterior |
+| Solo PR integration | Fazer merge comum de um PR elegível por execução |
+| Post-merge verification | Validar o SHA integrado e executar pipelines reutilizáveis |
+| Build APK candidate | Construir, assinar e atestar um candidato imutável |
+| Collect APK validation evidence | Associar resultados ao candidato exato |
+| Publish validated APK | Publicar os mesmos bytes após preflight e aprovação específica |
 | Dependabot | Propor atualizações semanais de Actions, Cargo e Gradle |
-| Pipeline feedback | Abrir ou atualizar issue com metadados de execução que falhou; ativação após merge em main |
+| Pipeline feedback | Registrar metadados de falha em issue por workflow/branch |
 
-Actions externas são fixadas por SHA completo. Dependabot atualiza por PR;
-nenhuma atualização recebe aprovação automática. Tokens usam permissões mínimas
-por job. PRs não recebem chave de assinatura. A auditoria não comprova ausência
-de vulnerabilidades. Arquivos de workflow não comprovam execução bem-sucedida;
-consultar o histórico de Actions e registrar eventuais bloqueios.
+Actions externas usam SHA completo. Tokens têm permissões por job; PRs não
+recebem chave de assinatura. O merge usa código do commit do workflow na branch
+padrão, sem executar código do PR no job privilegiado. A verificação posterior
+é disparada explicitamente: merges com GITHUB_TOKEN não geram novos workflows
+push automaticamente. Auditorias não comprovam ausência de vulnerabilidades.
+
+## Evidências operacionais
+
+A fila #19 → #79 → #80 → #81 → #21 → #82 → #84 foi integrada. O PR #87
+promoveu o conjunto para main após nove workflows aprovados no commit
+e0257b13554e571e56d3286163af21ee5b4b59cb, incluindo correção da concorrência
+do harness reutilizável.
+
+O run [51798795123](https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51798795123)
+integrou #88 como github-actions[bot], sem review de aprovação ou bypass.
+Merge: 183fac2401566ca70fbd802c01fb93457c14bd0a. A verificação posterior
+[51798839909](https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51798839909)
+foi disparada no SHA exato. A issue #83 registra o resultado final dessa execução.
+As respostas GET /branches/main e /branches/develop confirmaram os oito checks
+com enforcement_level=everyone; as opções de PR/revisão e bloqueios também
+foram conferidas na interface após salvar.
 
 ## Releases
 
-Disparar `Release APK` manualmente na branch main, informando a versão SemVer
-sem `v`. O workflow confere a versão no Cargo e no Android, a branch protegida,
-os quatro checks obrigatórios aplicados a todos e o commit de origem. Repete a
-verificação antes de publicar e recusa substituir release existente. Uma main
-marcada como protegida, mas sem os checks exigidos, não habilita a publicação.
+Construção, validação e publicação são etapas separadas. Consulte
+[RELEASE_AUTOMATION.md](RELEASE_AUTOMATION.md), release/policy.json e o contrato
+versionado de requisitos. A integração de código não autoriza publicação.
 
-O nome do APK é `unkernel-native-VERSAO-arm64-v8a.apk`. A release inclui
-`SHA256SUMS`, metadados de build e atestado de origem. Enquanto o aplicativo for
-protótipo, releases são marcadas como prereleases. Não confundir assinatura do
-APK com assinatura do commit ou atestado de build: são controles diferentes.
+Build APK candidate é manual em main. O candidato assinado e atestado tem seus
+bytes preservados; evidências precisam se referir ao mesmo APK. Publish validated
+APK revalida origem, issues, checks, assinatura, evidências e aprovação específica.
+Não substituir uma release existente nem reconstruir o APK após o aceite.
 
-Não foi gerada chave de assinatura nesta tarefa. Configurar no ambiente
-`android-release`:
+O certificado público continua não configurado na política, e o gate falha
+fechado. Não houve teste físico, boot Linux ou publicação de release nesta etapa.
+Configuração do ambiente android-release e assinatura continuam pendentes na
+issue #20. Nenhuma chave ou credencial nova foi criada.
+
+Secrets necessários no ambiente de release:
 
 | Secret | Conteúdo |
 |---|---|
@@ -53,39 +99,29 @@ Não foi gerada chave de assinatura nesta tarefa. Configurar no ambiente
 | ANDROID_KEY_ALIAS | Alias da chave existente |
 | ANDROID_KEY_PASSWORD | Senha da chave |
 
-Manter backup privado da chave. Usar a mesma chave para atualizações futuras.
-Não colar secrets em issues, PRs, arquivos, logs ou mensagens públicas. Restringir
-o ambiente a main. Sem os secrets, a assinatura falha e a publicação não ocorre.
+Manter backup privado da chave e usá-la nas atualizações futuras. Não colar secrets
+em issues, PRs, arquivos, logs ou mensagens públicas. Restringir o ambiente a main.
+Sem configuração e aceite completos, a publicação permanece bloqueada.
+O APK debug disponível é diagnóstico e usa chave de desenvolvimento.
 
 ## Projects
 
-Configurados na interface: onze workflows disponíveis e sincronização de status.
-Auto-add filtra `is:issue,pr` exclusivamente deste repositório. Auto-archive
-filtra `is:closed updated:<@today-30d`. Sub-issues entram automaticamente;
-itens adicionados, fechados, reabertos, PR vinculado, PR mesclado, revisão aprovada
-e alterações solicitadas atualizam o fluxo. Auto-close fecha issues movidas a
-Done; só mover a Done após cumprir os critérios de aceite.
+A configuração registrada do Project inclui onze workflows disponíveis e
+sincronização de status. Auto-add filtra is:issue,pr deste repositório;
+auto-archive filtra is:closed updated:<@today-30d. Sub-issues entram automaticamente.
+As automações nativas acompanham itens, PRs e revisões. Auto-close fecha issues
+movidas a Done; só mover a Done após cumprir os critérios de aceite.
 
-O Project permanece privado, sem necessidade de credencial de Projects no
-workflow: as automações nativas fazem a sincronização. CI, logs, artefatos e
-releases ficam nas respectivas páginas do repositório e são referenciados pelas
-issues; Projects não substitui o histórico de execução do Actions.
+O Project é privado. Não há credencial de Projects nos workflows. CI, logs,
+artefatos e releases permanecem nas páginas do repositório e são referenciados
+pelas issues; Projects não substitui o histórico de execução do Actions.
 
 ## Verificação de configuração
 
-Após a implantação, conferir proteção efetiva de main e develop, checks
-obrigatórios, automações e execução real dos pipelines. Não registrar uma opção
-como aplicada até confirmar sua persistência no GitHub. Autenticação adicional
-do GitHub pode impedir salvar configurações administrativas; registrar o bloqueio
-sem enfraquecer a proteção.
+Conferir a persistência de cada regra após salvar; autenticação de identidade
+não comprova o salvamento de outras alterações. Não recarregar ou renovar a
+sessão contra instrução vigente do proprietário. Registrar bloqueios concretos.
 
-Estado confirmado pela API após a confirmação administrativa: main está
-protegida, porém a lista de checks obrigatórios ainda está vazia. É necessário
-adicionar CI Gate, Dependency audit, CodeQL analysis e Dependency review depois
-de registradas as execuções. A proteção de develop e o ambiente de release
-ainda precisam ser configurados e verificados. A confirmação administrativa
-não substitui essa verificação de cada opção.
-
-
-## Pipeline v0.1.2 em desenvolvimento
-A proposta do PR #81 substitui publicação na construção por candidato, coleta de evidências e publicação dos mesmos bytes com aprovação exata. Consulte [RELEASE_AUTOMATION.md](RELEASE_AUTOMATION.md). Certificado, configuração administrativa, revisão e validação física continuam pendentes. Relatos anteriores deste documento são históricos e não qualificam a nova versão.
+A proteção individual das duas branches foi concluída. A configuração completa
+de release, verificação das demais opções de segurança e critérios físicos
+seguem rastreados nas issues #20/#23. Este documento não os declara concluídos.
