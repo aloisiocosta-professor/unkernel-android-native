@@ -27,7 +27,7 @@ Artefatos: `report.json`, `report.md`, `graph.json`. O grafo pode não existir s
 
 `scripts/harness/evidence.py` fornece validação local de consistência: todos os IDs obrigatórios aparecem uma vez, requisitos/níveis/issues coincidem, resultados são `passed`, commit/versão/hash correspondem aos bytes exatos e testes físicos informam perfil e execução física. Rejeita skip, flaky, mock/emulador como físico, resultado de outro candidato, perfil ausente e evidência sem referência. O conjunto obrigatório deve vir de fonte revisada, selecionada pelo chamador confiável.
 
-**Consistência não autentica veracidade.** Um JSON pode conter alegações falsas. Essa biblioteca sempre devolve `release_authorized: false`; não verifica identidade do aparelho, resultado real, assinatura do APK, aprovação humana, proteção de branch ou estado remoto. Os testes usam bytes sintéticos, nunca um APK ou aparelho real. Não há integração dessa biblioteca com o job privilegiado de publicação. O gate completo #37 continua pendente, incluindo a separação construir/validar/publicar do mesmo candidato.
+**Consistência não autentica veracidade.** Um JSON pode conter alegações falsas. Essa biblioteca sempre devolve `release_authorized: false`; não verifica identidade do aparelho, resultado real, assinatura do APK, aprovação humana, proteção de branch ou estado remoto. Os testes usam bytes sintéticos, nunca um APK ou aparelho real. A proposta de [automação de release](RELEASE_AUTOMATION.md) integra essa biblioteca com verificações autenticadas e assinatura/atestado. Sua operação de produção e qualificação física continuam pendentes em #37.
 
 ## Integração e acompanhamento
 

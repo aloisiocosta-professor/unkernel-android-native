@@ -1,4 +1,4 @@
-# Unkernel Native Android — 0.1.1
+# Unkernel Native Android — 0.1.2
 
 Base de aplicativo Android com interface nativa, núcleo Rust e ponte JNI mínima
 em C. Destino: `arm64-v8a`, incluindo o Moto G15. Sem WebView.
@@ -20,8 +20,8 @@ e comunicação com o sistema por um hospedeiro Rust. O kernel continuará em
 WebAssembly. Eliminar essa camada será uma evolução independente, registrada
 nas issues futuras de `docs/issues/`.
 
-A versão 0.1.1 deste pacote atualiza o planejamento; a implementação continua
-sendo a base de diagnóstico descrita abaixo. O executor ainda não foi integrado.
+A versão 0.1.2 prepara o pipeline de candidato/evidências/publicação; o aplicativo
+continua sendo a base de diagnóstico descrita abaixo. O executor ainda não foi integrado.
 Consulte `docs/ROADMAP.md` para a ordem e os critérios de entrega.
 
 ## Planejamento completo e versões
@@ -31,8 +31,8 @@ O [índice completo](docs/planning/VERSION_INDEX.md) liga todas as issues e sub-
 a [matriz de funcionalidades](docs/planning/FEATURE_MATRIX.md) relaciona capacidades
 do original, responsáveis e validação. A [política de release](docs/planning/RELEASE_POLICY.md)
 exige issue por versão e publicação do mesmo APK assinado que foi validado.
-Esse gate automático ainda será implementado em #37; criar o plano não implementa
-as funcionalidades. A paridade obrigatória está prevista para v1.0.0, com melhorias
+O gate está proposto na automação de release de #37; operação de produção e
+validação física continuam pendentes. Criar o plano não implementa as funcionalidades. A paridade obrigatória está prevista para v1.0.0, com melhorias
 e a variante sem Wasm em etapas condicionais posteriores.
 
 Estado de integração em 24/12/2026: APK diagnóstico compilado no CI do PR #19,
@@ -65,15 +65,16 @@ Execute `bash scripts/build-android.sh`. O script verifica requisitos; não
 instala componentes. Gradle/Cargo podem resolver componentes de build e
 dependências pela rede; o núcleo Rust não tem dependências externas.
 
-Resultado esperado, ainda não produzido nesta entrega:
+Saída de compilação debug (sem qualificação de release):
 `app/build/outputs/apk/debug/app-debug.apk`.
 
 O APK de debug é assinado com chave de desenvolvimento. A entrega não inclui
 chave de publicação. O processo de release deve usar uma chave própria protegida.
 Os workflows CI, Security, Dependency review e CodeQL validam alterações.
-O workflow Release APK reconstrói, assina e publica prereleases versionadas
-exclusivamente a partir de main protegida, após os gates. Exige secrets de
-assinatura configurados no ambiente android-release; sem eles falha sem publicar.
+O pipeline separa construção do candidato, coleta de evidências e publicação
+dos mesmos bytes após aprovação explícita. Consulte [a automação de release](docs/RELEASE_AUTOMATION.md).
+O certificado público ainda não está configurado; o gate falha fechado. Não houve
+publicação nem qualificação física. A integração/configuração de produção permanece pendente.
 
 ## Validação
 
@@ -104,3 +105,4 @@ O [harness, loop e grafo](docs/ENGINEERING_HARNESS.md) executa verificações li
 registra evidências e rejeita dependências inválidas/falhas intermitentes. Consulte
 o documento para os comandos e limites. Este primeiro perfil valida a infraestrutura;
 não comprova boot Linux, teste físico nem autorização de release.
+

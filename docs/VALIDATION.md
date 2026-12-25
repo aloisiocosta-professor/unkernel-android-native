@@ -64,3 +64,7 @@ Commit: `930c05bdbbaa95cf700b009ed453fd223cf3dd5c`.
 O APK é um artefato do PR, não uma release publicada a partir de main. Os
 resultados desse commit não devem ser atribuídos a commits posteriores sem
 conferir suas próprias execuções.
+
+
+## Pipeline v0.1.2 em desenvolvimento
+A proposta do PR #81 substitui publicação na construção por candidato, coleta de evidências e publicação dos mesmos bytes com aprovação exata. Consulte [RELEASE_AUTOMATION.md](RELEASE_AUTOMATION.md). Certificado, configuração administrativa, revisão e validação física continuam pendentes. Relatos anteriores deste documento são históricos e não qualificam a nova versão.

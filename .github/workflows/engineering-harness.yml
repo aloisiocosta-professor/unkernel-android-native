@@ -1,5 +1,7 @@
 name: Engineering harness
 on:
+  push:
+    branches: [main, develop]
   pull_request:
   workflow_dispatch:
   workflow_call:
