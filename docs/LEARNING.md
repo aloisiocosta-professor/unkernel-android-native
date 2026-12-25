@@ -31,6 +31,27 @@ Referência dos resultados: commit `930c05bdbbaa95cf700b009ed453fd223cf3dd5c`.
 CI, Security, CodeQL e Dependency review concluíram com sucesso nesse commit.
 Isso não comprova teste físico, integração do executor ou boot Linux.
 
+## Lições confirmadas em 25/12/2026
+
+- O harness reutilizável usava um grupo de concorrência compartilhado entre
+  execuções independentes em main. A revisão de #87 demonstrou a possibilidade
+  de um candidato cancelar a verificação posterior ao merge. O commit
+  `e0257b13554e571e56d3286163af21ee5b4b59cb` incluiu `github.workflow` no grupo.
+  Harness 51797079237 e CI 51797079250 passaram; os nove workflows do PR passaram
+  antes do merge. Isso verifica a configuração e as rotinas, sem alegar um teste
+  simultâneo real de publicação e verificação posterior.
+- Os PRs de dependências #16 e #17 atualizaram init/analyze isoladamente. Os
+  jobs 160076177687 e 160076219458 falharam com incompatibilidade explícita entre
+  CodeQL 3.39.7 e 4.39.7. Atualizações dessas etapas precisam ser agrupadas e
+  verificadas juntas; a correção desses PRs ainda está pendente nas issues #85/#86.
+- A confirmação de identidade do GitHub não comprova o salvamento de qualquer
+  outra alteração. A primeira regra individual de main foi salva e verificada,
+  mas o reforço para oito checks e a proteção de develop voltaram a exigir
+  Confirm access. A confirmação posterior permitiu salvar e verificar os oito
+  checks nas duas branches. O workflow integrou #88 como github-actions[bot]
+  no run 51798795123 e disparou a verificação 51798839909. Conferir cada regra
+  e os checks efetivamente exigidos.
+
 ## Registro de uma nova lição
 
 Descrever problema e impacto, execução/commit, causa comprovada ou hipótese,
