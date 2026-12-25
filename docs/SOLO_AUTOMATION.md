@@ -5,12 +5,26 @@ inclusive aprovação do último push. A proteção exige PR, resolução de con
 branch atualizada e checks aprovados. Force push, exclusão e bypass administrativo
 continuam bloqueados. O workflow não cria reviews de aprovação.
 
-## Ativação e migração
+## Estado verificado em 25/12/2026
+
+Main e develop exigem os oito checks abaixo, aplicados também aos administradores,
+PR, branch atualizada e resolução de conversas. Não exigem aprovação humana,
+aprovação de Code Owners nem aprovação por pessoa diferente do último pusher.
+Force push e exclusão estão bloqueados.
+
+A fila #19 → #79 → #80 → #81 → #21 → #82 → #84 foi integrada, e #87 levou
+o conjunto à main. O run [51798795123](https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51798795123)
+integrou #88 como github-actions[bot] no commit
+`183fac2401566ca70fbd802c01fb93457c14bd0a` e disparou a verificação posterior
+[51798839909](https://github.com/aloisiocosta-professor/unkernel-android-native/actions/runs/51798839909).
+A issue #83 registra os resultados operacionais e os limites da validação.
+
+## Etapas da ativação inicial
 
 1. Salvar main com zero aprovações e sem exigência de aprovação do último push,
    mantendo os quatro checks já disponíveis: CI Gate, Dependency audit,
    CodeQL analysis e Dependency review.
-2. Integrar a fila existente na ordem #19, #79, #80, #81, #21, #82 e este PR.
+2. Integrar a fila existente na ordem #19, #79, #80, #81, #21, #82 e #84.
    Atualizar as bases e executar novamente os checks quando a base mudar.
 3. Promover develop por um PR release para main após a validação.
 4. Exigir também Harness and dependency graph, CodeQL Python release gate,

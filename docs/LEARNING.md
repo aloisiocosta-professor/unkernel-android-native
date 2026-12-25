@@ -47,7 +47,10 @@ Isso não comprova teste físico, integração do executor ou boot Linux.
 - A confirmação de identidade do GitHub não comprova o salvamento de qualquer
   outra alteração. A primeira regra individual de main foi salva e verificada,
   mas o reforço para oito checks e a proteção de develop voltaram a exigir
-  Confirm access. Conferir cada regra e os checks efetivamente exigidos.
+  Confirm access. A confirmação posterior permitiu salvar e verificar os oito
+  checks nas duas branches. O workflow integrou #88 como github-actions[bot]
+  no run 51798795123 e disparou a verificação 51798839909. Conferir cada regra
+  e os checks efetivamente exigidos.
 
 ## Registro de uma nova lição
 

@@ -110,9 +110,10 @@ não comprova boot Linux, teste físico nem autorização de release.
 
 
 O [fluxo individual](docs/SOLO_AUTOMATION.md) dispensa revisão humana obrigatória
-para merge, preservando PR e checks. Main já exige os quatro checks iniciais;
-o reforço para oito e a proteção de develop aguardam a confirmação de identidade
-do GitHub. O bot recusa merges enquanto a proteção não exigir os oito checks.
+para merge, preservando PR e checks. Main e develop exigem os oito checks, branch atualizada e resolução de conversas,
+com bloqueio de force push, exclusão e bypass. O PR #88 foi integrado pelo
+workflow como github-actions[bot], com despacho da verificação posterior no SHA
+exato do merge. O bot recusa PRs que não atendam à política.
 A aprovação específica de publicação de APK continua separada.
 
 ## Preparação do executor
