@@ -1,0 +1,58 @@
+name: Solo PR integration
+on:
+  workflow_run:
+    workflows: [CI, Security, CodeQL, Dependency review, Engineering harness, Release gate CodeQL, Wasm engine probe, Automation CodeQL, Solo integration tests]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: '23,53 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: solo-integration
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.repository == 'aloisiocosta-professor/unkernel-android-native' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    outputs:
+      result: ${{ steps.merge.outputs.result }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        id: merge
+        with:
+          script: |
+            const { integrate } = require('./.github/scripts/solo-merge.cjs');
+            const result = await integrate({ github, context });
+            core.summary.addRaw(JSON.stringify(result));
+            await core.summary.write();
+            return result;
+  verify:
+    needs: integrate
+    if: needs.integrate.outputs.result != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        env:
+          INTEGRATION_RESULT: ${{ needs.integrate.outputs.result }}
+        with:
+          script: |
+            const { dispatchVerification } = require('./.github/scripts/solo-merge.cjs');
+            await dispatchVerification({ github, context, result: JSON.parse(process.env.INTEGRATION_RESULT) });

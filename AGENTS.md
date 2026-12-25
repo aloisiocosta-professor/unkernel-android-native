@@ -16,7 +16,9 @@ as duas etapas nem apresentar o diagnóstico Rust como Linux funcional.
 5. Executar as verificações apropriadas. Registrar commit e links dos resultados.
 6. Atualizar documentação que ficou desatualizada e acrescentar uma lição
    concreta quando houver um erro recorrente ou uma regra útil demonstrada.
-7. Entregar por PR vinculado à issue. Aguardar autorização humana para merge.
+7. Entregar por PR vinculado à issue. O fluxo individual autorizado permite
+   merge automático dos PRs do proprietário após todos os checks obrigatórios.
+   Seguir `docs/SOLO_AUTOMATION.md`; publicação de release mantém seu aceite próprio.
 
 Não alterar código apenas para melhorar métricas. Testes verdes não substituem
 critérios de aceite nem teste no aparelho. Não alegar sucesso de assinatura,
@@ -24,7 +26,7 @@ release, proteção de branch ou inicialização Linux sem evidência específic
 
 ## Limites
 
-- Nunca contornar proteção, desativar checks para obter verde ou autoaprovar PR.
+- Nunca contornar proteção, desativar checks para obter verde ou emitir reviews artificiais de aprovação.
 - Não renovar sessão, recarregar navegador ou repetir autenticação contra uma
   instrução vigente do usuário. Registrar bloqueio e avançar no trabalho independente.
 - Não expor secrets ou logs brutos potencialmente sensíveis em issues.

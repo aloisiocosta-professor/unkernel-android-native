@@ -66,7 +66,7 @@ jobs:
           bash -n scripts/*.sh
           python3 scripts/check-config.py
           python3 -m unittest discover -s scripts -p 'test_*.py'
-          node --test scripts/test-feedback.cjs
+          node --test scripts/test-feedback.cjs scripts/test-solo-merge.cjs
   gate:
     name: CI Gate
     if: always()
